@@ -1984,8 +1984,8 @@ body.modal-open {
 
 .product-services-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
 }
 
 .product-service-card {
@@ -4600,5 +4600,634 @@ html {
 
   .nav .nav-cta {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   SHOWCASE GERAI: INTERAKSI ZOOM, MOBILE 3:4 TANPA BLENDER & LIGHTBOX MODAL
+   ========================================================================== */
+#showcaseGerai .branch-card {
+  cursor: zoom-in;
+}
+
+#showcaseGerai .branch-card:focus-visible {
+  outline: 2px solid #003C9E;
+  outline-offset: 3px;
+}
+
+.branch-zoom-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 60, 158, 0.18);
+  color: #003C9E;
+  box-shadow: 0 4px 10px rgba(0, 60, 158, 0.14);
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+#showcaseGerai .branch-card:hover .branch-zoom-hint {
+  background: #003C9E;
+  color: #FFFFFF;
+  border-color: #003C9E;
+  transform: scale(1.06);
+}
+
+/* Modal Lightbox Gambar (senada dengan .ekosistem-modal) */
+.gallery-lightbox-dialog {
+  max-width: 760px;
+  padding: 22px 24px 24px;
+  max-height: 92vh;
+}
+
+@media (min-width: 1600px) {
+  .gallery-lightbox-dialog {
+    max-height: calc(92vh / var(--z));
+  }
+}
+
+.gallery-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.gallery-lightbox-tag {
+  margin-bottom: 0;
+}
+
+.gallery-lightbox-close {
+  position: static;
+  flex-shrink: 0;
+}
+
+.gallery-lightbox-media {
+  width: 100%;
+  background: #EEF3FA;
+  border: 1px solid rgba(0, 60, 158, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.gallery-lightbox-media img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+}
+
+@media (min-width: 1600px) {
+  .gallery-lightbox-media img {
+    max-height: calc(62vh / var(--z));
+  }
+}
+
+.gallery-lightbox-title {
+  font-size: clamp(18px, 2.2vw, 22px);
+  margin: 0 0 8px 0;
+}
+
+.gallery-lightbox-desc {
+  margin: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Mobile Showcase Gerai: Slider 1 Kolom + Rasio Gambar 3:4 + Tanpa Image Blender */
+@media (max-width: 768px) {
+  #showcaseGerai .branch-grid.mobile-slider .branch-card {
+    flex: 0 0 82%;
+    max-width: 340px;
+  }
+
+  #showcaseGerai .branch-media,
+  #showcaseGerai .branch-card--feature .branch-media {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-radius: 14px;
+  }
+
+  #showcaseGerai .branch-media::after {
+    display: none;
+  }
+
+  #showcaseGerai .branch-media img {
+    object-position: center center;
+  }
+
+  #showcaseGerai .branch-caption {
+    margin-top: 0;
+    padding: 12px 6px 4px;
+  }
+
+  #showcaseGerai .branch-caption h4,
+  #showcaseGerai .branch-card--feature .branch-caption h4 {
+    font-size: 16.5px;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  #showcaseGerai .branch-caption p,
+  #showcaseGerai .branch-card--feature .branch-caption p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .gallery-lightbox-dialog {
+    padding: 18px 16px 20px;
+    border-radius: 20px;
+  }
+
+  .gallery-lightbox-media {
+    border-radius: 13px;
+    margin-bottom: 14px;
+  }
+
+  .gallery-lightbox-media img {
+    max-height: 58vh;
+  }
+
+  .gallery-lightbox-desc {
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  #showcaseGerai .branch-grid.mobile-slider .branch-card {
+    flex-basis: 85%;
+    max-width: none;
+  }
+
+  #showcaseGerai .branch-media,
+  #showcaseGerai .branch-card--feature .branch-media {
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* ==========================================================================
+   LAYANAN & CHEMICAL: KARTU SVG MODERN, MOBILE SLIDER 4:3 & DETAIL MODAL
+   ========================================================================== */
+#showcaseLayanan {
+  max-width: 840px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#showcaseLayanan .block-title {
+  margin-bottom: 16px;
+}
+
+#showcaseLayanan .block-title h3 {
+  font-size: 22px;
+}
+
+#showcaseLayanan .block-title p {
+  font-size: 13.5px;
+}
+
+@media (max-width: 1024px) {
+  #showcaseLayanan {
+    max-width: none;
+  }
+}
+
+.product-service-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FD 100%);
+}
+
+.product-service-card:focus-visible {
+  outline: 2px solid #003C9E;
+  outline-offset: 3px;
+}
+
+.product-services-grid .ps-img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid rgba(0, 60, 158, 0.08);
+}
+
+.product-services-grid .ps-img img {
+  object-position: center center;
+}
+
+.product-services-grid .ps-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 12px 14px 13px;
+}
+
+.ps-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ps-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3.5px 8px;
+  border-radius: 6px;
+  background: rgba(0, 60, 158, 0.07);
+  border: 1px solid rgba(0, 60, 158, 0.22);
+  color: #003C9E;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ps-icon-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(0, 60, 158, 0.06);
+  border: 1px solid rgba(0, 60, 158, 0.14);
+  color: #003C9E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.ps-icon-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.product-service-card:hover .ps-icon-badge {
+  background: rgba(0, 60, 158, 0.12);
+  border-color: rgba(0, 60, 158, 0.32);
+}
+
+.product-services-grid .ps-content h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 4px;
+}
+
+.product-services-grid .ps-content p {
+  font-size: 11.5px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  flex-grow: 1;
+}
+
+.ps-card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 60, 158, 0.10);
+}
+
+.ps-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #003C9E;
+  transition: color 0.25s ease;
+}
+
+.ps-cta .cta-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.product-service-card:hover .ps-cta .cta-arrow {
+  transform: translateX(4px);
+}
+
+.product-service-card:hover .ps-cta {
+  color: #002D78;
+}
+
+.layanan-modal-subhead {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #003C9E;
+  margin: 0 0 12px 0;
+}
+
+@media (max-width: 768px) {
+  .product-services-grid.mobile-slider .product-service-card {
+    flex: 0 0 78%;
+    max-width: 300px;
+  }
+
+  .product-services-grid .ps-img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .product-services-grid .ps-content {
+    padding: 13px 14px 15px;
+  }
+
+  .product-services-grid .ps-content h4 {
+    font-size: 15.5px;
+  }
+
+  .product-services-grid .ps-content p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-services-grid.mobile-slider .product-service-card {
+    flex-basis: 80%;
+    max-width: none;
+  }
+
+  .product-services-grid .ps-img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ==========================================================================
+   PAKET KEMITRAAN 2 OPSI, UNIT ECONOMICS STRIP & MODAL SIMULASI BEP
+   ========================================================================== */
+.package-grid.package-grid--two {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  max-width: 780px;
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .package-grid.package-grid--two {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 740px;
+    gap: 16px;
+  }
+}
+
+.unit-economics-bar {
+  max-width: 780px;
+  margin: 18px auto 0;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FD 100%);
+  border: 1px solid var(--border-primary);
+  border-radius: 14px;
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.unit-econ-stats {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 18px;
+  align-items: center;
+}
+
+.unit-econ-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.unit-econ-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.unit-econ-item strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #003C9E;
+  line-height: 1.2;
+}
+
+.unit-econ-item small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.unit-econ-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 12.5px;
+  padding: 10px 16px;
+}
+
+.bep-modal-dialog {
+  max-width: 760px;
+  padding: 30px 28px 26px;
+}
+
+@media (min-width: 1600px) {
+  .bep-modal-dialog {
+    max-height: calc(90vh / var(--z));
+  }
+}
+
+.bep-modal-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.bep-tab-btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bep-tab-btn:hover {
+  color: #003C9E;
+}
+
+.bep-tab-btn.is-active {
+  background: #003C9E;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 60, 158, 0.22);
+}
+
+.bep-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(0, 60, 158, 0.14);
+  border-radius: 12px;
+  background: #FFFFFF;
+  margin-bottom: 14px;
+}
+
+.bep-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.bep-table thead th {
+  background: #003C9E;
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+.bep-table tbody td {
+  padding: 9px 12px;
+  border-top: 1px solid rgba(0, 60, 158, 0.08);
+  color: #1E4D8C;
+  vertical-align: top;
+}
+
+.bep-table tbody tr:nth-child(even) {
+  background: #F7FAFF;
+}
+
+.bep-table tbody tr.is-highlight td {
+  background: rgba(0, 60, 158, 0.08);
+  color: #003C9E;
+}
+
+.bep-cost-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.bep-cost-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 60, 158, 0.14);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.bep-cost-card h5 {
+  font-size: 13px;
+  color: #003C9E;
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.bep-cost-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bep-cost-card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #1E4D8C;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed rgba(0, 60, 158, 0.10);
+}
+
+.bep-cost-note {
+  font-size: 12px;
+  color: #003C9E;
+  background: rgba(0, 60, 158, 0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.bep-footnote {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #1E4D8C;
+  margin: 0 0 18px 0;
+}
+
+@media (max-width: 768px) {
+  .unit-economics-bar {
+    margin: 16px 16px 0;
+    padding: 14px 14px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .unit-econ-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+
+  .unit-econ-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bep-modal-dialog {
+    padding: 24px 16px 20px;
+  }
+
+  .bep-modal-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+  }
+
+  .bep-tab-btn {
+    padding: 8px 6px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .bep-cost-grid {
+    grid-template-columns: 1fr;
   }
 }

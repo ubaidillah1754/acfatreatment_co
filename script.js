@@ -55,8 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. KONFIGURASI KEMITRAAN & KONTAK
   // =========================================================================
   const CONFIG = {
-    whatsappNumber: "62881027481001",
-    whatsappDisplay: "+62 881-0274-81001",
+    whatsappNumber: "6285737304252",
+    whatsappDisplay: "+62 857-3730-4252",
     email: "sayyidahmed86@gmail.com",
     youtubeVideoId: "UhSJwrgIjIU" // Video profil YouTube resmi Anda
   };
@@ -1488,5 +1488,352 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
   // Dengarkan gerakan pengguna (scroll, mouse, sentuhan, keyboard)
   ["scroll", "mousemove", "pointermove", "touchstart", "keydown"].forEach(function (evt) {
     window.addEventListener(evt, resetIdleTimer, { passive: true });
+  });
+})();
+
+// =========================================================================
+// GALERI GERAI & WORKSHOP LIGHTBOX POPUP (DESKTOP & MOBILE)
+// =========================================================================
+(function () {
+  var showcaseBlock = document.getElementById("showcaseGerai");
+  var modal = document.getElementById("galleryLightboxModal");
+  if (!showcaseBlock || !modal) return;
+
+  var backdrop = document.getElementById("galleryLightboxBackdrop");
+  var closeBtn = document.getElementById("galleryLightboxClose");
+  var modalImg = document.getElementById("galleryLightboxImg");
+  var modalTag = document.getElementById("galleryLightboxTag");
+  var modalTitle = document.getElementById("galleryLightboxTitle");
+  var modalDesc = document.getElementById("galleryLightboxDesc");
+  var cards = Array.prototype.slice.call(showcaseBlock.querySelectorAll(".branch-card"));
+  var lastFocusedCard = null;
+
+  var ZOOM_ICON_SVG =
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<circle cx="11" cy="11" r="7"></circle>' +
+    '<line x1="21" y1="21" x2="16.65" y2="16.65"></line>' +
+    '<line x1="11" y1="8" x2="11" y2="14"></line>' +
+    '<line x1="8" y1="11" x2="14" y2="11"></line>' +
+    "</svg>";
+
+  function openGalleryLightbox(card) {
+    var img = card.querySelector(".branch-media img");
+    if (!img || !modalImg) return;
+
+    var badge = card.querySelector(".branch-badge");
+    var titleEl = card.querySelector(".branch-caption h4");
+    var descEl = card.querySelector(".branch-caption p");
+
+    modalImg.src = img.currentSrc || img.getAttribute("src") || "";
+    modalImg.alt = img.getAttribute("alt") || (titleEl ? titleEl.textContent.trim() : "");
+
+    if (modalTag) {
+      var badgeText = badge ? badge.textContent.trim() : "";
+      modalTag.textContent = badgeText;
+      modalTag.style.display = badgeText ? "inline-block" : "none";
+    }
+    if (modalTitle) {
+      modalTitle.textContent = titleEl ? titleEl.textContent.trim() : "";
+    }
+    if (modalDesc) {
+      modalDesc.textContent = descEl ? descEl.textContent.trim() : "";
+    }
+
+    lastFocusedCard = card;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    if (window.lenis) window.lenis.stop();
+
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeGalleryLightbox() {
+    if (!modal.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+
+    if (!document.querySelector(".ekosistem-modal.is-open")) {
+      document.body.classList.remove("modal-open");
+      if (window.lenis) window.lenis.start();
+    }
+
+    if (lastFocusedCard) {
+      lastFocusedCard.focus();
+      lastFocusedCard = null;
+    }
+  }
+
+  cards.forEach(function (card) {
+    var media = card.querySelector(".branch-media");
+    var titleEl = card.querySelector(".branch-caption h4");
+    var labelTitle = titleEl ? titleEl.textContent.trim() : "gambar gerai";
+
+    if (media && !media.querySelector(".branch-zoom-hint")) {
+      var hint = document.createElement("span");
+      hint.className = "branch-zoom-hint";
+      hint.setAttribute("aria-hidden", "true");
+      hint.innerHTML = ZOOM_ICON_SVG;
+      media.appendChild(hint);
+    }
+
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", "Perbesar gambar: " + labelTitle);
+
+    card.addEventListener("click", function () {
+      openGalleryLightbox(card);
+    });
+
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openGalleryLightbox(card);
+      }
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeGalleryLightbox);
+  if (backdrop) backdrop.addEventListener("click", closeGalleryLightbox);
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      closeGalleryLightbox();
+    }
+  });
+})();
+
+// =========================================================================
+// LAYANAN & CHEMICAL DETAIL MODAL (DESKTOP & MOBILE)
+// =========================================================================
+(function () {
+  var modal = document.getElementById("layananModal");
+  var backdrop = document.getElementById("layananModalBackdrop");
+  var closeBtn = document.getElementById("layananModalClose");
+  var modalBody = document.getElementById("layananModalBody");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".product-service-card[data-layanan]"));
+  if (!modal || !modalBody || !cards.length) return;
+
+  var WA_NUMBER = "6285737304252";
+  var lastFocusedCard = null;
+
+  var LAYANAN_DATA = {
+    "shoe-care": {
+      tag: "01 / SHOE CARE",
+      title: "Shoe Care",
+      desc: "Layanan perawatan sepatu harian hingga kolektor, didukung rangkaian formula Acfalabs yang aman menjaga lem, warna, dan tekstur material.",
+      points: [
+        "Sub-layanan: Fast & Deep Cleaning, Leather & Suede Revival, Unyellowing Midsole, Recolor/Repaint, dan Hydrophobic Coating.",
+        "Formula Chemical: Foam Cleaner pH-netral tanpa deterjen keras untuk upper mesh, kanvas, dan knit agar tidak menguning.",
+        "Treatment Khusus: Suede & Nubuck Conditioner serta Oxidizing Gel terkontrol untuk mengembalikan kecerahan sol oksidasi.",
+        "Finishing Proteksi: Water-repellent coating anti-air & anti-debu serta parfum anti-bakteri standar workshop ACFA."
+      ]
+    },
+    "helmet-care": {
+      tag: "02 / HELMET CARE",
+      title: "Helmet Care",
+      desc: "Perawatan helm menyeluruh dari busa interior hingga kilap cangkang luar dan kejernihan visor dengan formula antibakteri.",
+      points: [
+        "Sub-layanan: Deep Cleaning Busa & Tali Helm, Polish Body Shell, Visor De-fog & Anti-Scratch Care, serta Sanitasi Ozone.",
+        "Formula Chemical: Interior Sanitizer & Enzymatic Cleaner yang mengangkat minyak kulit kepala dan keringat tanpa merusak busa.",
+        "Treatment Visor & Shell: Hydrophobic Visor Polish agar air hujan cepat turun dan Wax Shield pelindung cat helm.",
+        "Sterilisasi: Kombinasi fogging & pengeringan terkontrol agar helm bebas bau apek dan aman dipakai langsung."
+      ]
+    },
+    "koper-care": {
+      tag: "03 / KOPER CARE",
+      title: "Koper Care",
+      desc: "Solusi perawatan koper kabin hingga bagasi besar setelah perjalanan jauh, mengangkat noda bandara dan menjaga kelancaran mekanik koper.",
+      points: [
+        "Sub-layanan: Pembersihan Eksterior Hardcase & Fabric, Penghilangan Stiker/Residue Bandara, Servis Roda & Handle, dan Sanitasi Dalam.",
+        "Formula Chemical: Adhesive & Tar Remover aman bodi polikarbonat/ABS yang melunakkan bekas selotip tanpa menggores permukaan.",
+        "Interior Care: Kain Pelapis Deep Cleaner & Neutralizer untuk menghilangkan bau lembap setelah penyimpanan lama.",
+        "Mechanical Care: Pelumas kering & pembersih bearing roda serta resleting agar putaran kembali ringan."
+      ]
+    },
+    "stroller-care": {
+      tag: "04 / STROLLER CARE",
+      title: "Stroller Care",
+      desc: "Perawatan khusus perlengkapan bayi dengan standar kebersihan ekstra, memastikan setiap bagian aman untuk kulit sensitif anak.",
+      points: [
+        "Sub-layanan: Deep Clean Kain Jok & Kanopi, Pembersihan Rangka Aluminium/Plastik, Roda & Rem, serta Sterilisasi UV/Ozone.",
+        "Formula Chemical: Baby-Safe Botanical Cleaner (non-toksik, bebas alkohol keras, bebas pemutih, dan hipoalergenik).",
+        "Sterilisasi Higiene: Anti-mite & bio-sanitizer untuk membasmi tungau, sisa tumpahan susu/makanan, serta kuman pada sabuk pengaman.",
+        "Finishing Aman: Pembilasan menyeluruh bebas residu kimia dan pewangi lembut khusus perlengkapan bayi."
+      ]
+    },
+    "topi-care": {
+      tag: "05 / TOPI CARE",
+      title: "Topi Care",
+      desc: "Pembersihan presisi untuk topi snapback, baseball cap, hingga bucket hat tanpa mengubah bentuk mahkota maupun merusak karton visor.",
+      points: [
+        "Sub-layanan: Sweatband Stain Removal, Crown Deep Clean dengan Blocking Frame, Reshape Visor, dan Color Protection.",
+        "Formula Chemical: Gentle Sweat-Break Solution yang melarutkan kerak garam keringat dan minyak di bagian dahi topi.",
+        "Proteksi Warna: Anti-bleeding agent untuk menjaga panel warna kontras dan bordir tetap tajam tanpa luntur.",
+        "Pengeringan Terstruktur: Menggunakan cetakan penahan bentuk dan pengering suhu rendah agar siluet topi tetap tegak."
+      ]
+    },
+    "bag-care": {
+      tag: "06 / BAG CARE",
+      title: "Bag Care",
+      desc: "Perawatan lengkap tas kasual, ransel kerja, hingga tas kulit premium dengan kontrol kelembapan dan proteksi anti-jamur.",
+      points: [
+        "Sub-layanan: Deep Cleaning Canvas/Nylon, Leather Conditioning & Spa, Pembersihan Lining Dalam, dan Polish Hardware Logam.",
+        "Formula Chemical: Leather Cream & Mild Milk Cleanser untuk menutrisi pori kulit agar tetap lentur dan tidak pecah-pecah.",
+        "Anti-Jamur Tropis: Anti-fungal treatment yang mencegah bercak jamur pada tas yang lama disimpan di lemari lembap.",
+        "Finishing Proteksi: Coating pelindung noda cair untuk material kain/kulit serta pengkilap resleting dan pengait tas."
+      ]
+    }
+  };
+
+  function openLayananModal(card) {
+    var key = card.getAttribute("data-layanan");
+    var data = LAYANAN_DATA[key];
+    if (!data) return;
+
+    var pointsHtml = data.points
+      .map(function (pt) {
+        return (
+          '<li class="modal-point-item">' +
+          '<span class="modal-point-icon" aria-hidden="true">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<polyline points="20 6 9 17 4 12"></polyline>' +
+          "</svg>" +
+          "</span>" +
+          "<span>" + pt + "</span>" +
+          "</li>"
+        );
+      })
+      .join("");
+
+    modalBody.innerHTML =
+      '<span class="modal-header-tag">' + data.tag + "</span>" +
+      '<h3 class="modal-title" id="layananModalTitle">' + data.title + "</h3>" +
+      '<p class="modal-desc">' + data.desc + "</p>" +
+      '<p class="layanan-modal-subhead">Cakupan Layanan &amp; Formula Chemical</p>' +
+      '<ul class="modal-points-list">' + pointsHtml + "</ul>" +
+      '<div class="modal-footer-actions">' +
+      '<button type="button" class="modal-btn-dismiss" id="layananDismissBtn">Tutup Rincian</button>' +
+      '<a href="https://wa.me/' + WA_NUMBER + "?text=Halo%20Tim%20Kemitraan%2C%20saya%20ingin%20tanya%20detail%20layanan%20dan%20chemical%20untuk%20kategori%20" + encodeURIComponent(data.title) + '" target="_blank" rel="noopener" class="modal-btn-cta">' +
+      "Konsultasi WhatsApp <span>↗</span>" +
+      "</a>" +
+      "</div>";
+
+    lastFocusedCard = card;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    if (window.lenis) window.lenis.stop();
+
+    var dismissBtn = modalBody.querySelector("#layananDismissBtn");
+    if (dismissBtn) dismissBtn.addEventListener("click", closeLayananModal);
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLayananModal() {
+    if (!modal.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+
+    if (!document.querySelector(".ekosistem-modal.is-open")) {
+      document.body.classList.remove("modal-open");
+      if (window.lenis) window.lenis.start();
+    }
+
+    if (lastFocusedCard) {
+      lastFocusedCard.focus();
+      lastFocusedCard = null;
+    }
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      openLayananModal(card);
+    });
+
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLayananModal(card);
+      }
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeLayananModal);
+  if (backdrop) backdrop.addEventListener("click", closeLayananModal);
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      closeLayananModal();
+    }
+  });
+})();
+
+// =========================================================================
+// SIMULASI BEP & KOMPARASI MODAL (#paket)
+// =========================================================================
+(function () {
+  var openBtn = document.getElementById("openBepModalBtn");
+  var modal = document.getElementById("bepModal");
+  if (!openBtn || !modal) return;
+
+  var backdrop = document.getElementById("bepModalBackdrop");
+  var closeBtn = document.getElementById("bepModalClose");
+  var dismissBtn = document.getElementById("bepModalDismissBtn");
+  var tabBtns = Array.prototype.slice.call(modal.querySelectorAll("[data-bep-tab]"));
+  var tabPanels = Array.prototype.slice.call(modal.querySelectorAll("[data-bep-panel]"));
+
+  function setActiveBepTab(tabKey) {
+    tabBtns.forEach(function (btn) {
+      var active = btn.getAttribute("data-bep-tab") === tabKey;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    tabPanels.forEach(function (panel) {
+      var active = panel.getAttribute("data-bep-panel") === tabKey;
+      panel.classList.toggle("is-active", active);
+      panel.hidden = !active;
+    });
+  }
+
+  function openBepModal() {
+    setActiveBepTab("bep-komparasi");
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    if (window.lenis) window.lenis.stop();
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeBepModal() {
+    if (!modal.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+
+    if (!document.querySelector(".ekosistem-modal.is-open")) {
+      document.body.classList.remove("modal-open");
+      if (window.lenis) window.lenis.start();
+    }
+
+    openBtn.focus();
+  }
+
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setActiveBepTab(btn.getAttribute("data-bep-tab"));
+    });
+  });
+
+  openBtn.addEventListener("click", openBepModal);
+  if (closeBtn) closeBtn.addEventListener("click", closeBepModal);
+  if (dismissBtn) dismissBtn.addEventListener("click", closeBepModal);
+  if (backdrop) backdrop.addEventListener("click", closeBepModal);
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      closeBepModal();
+    }
   });
 })();
