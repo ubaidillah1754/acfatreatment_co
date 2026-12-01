@@ -55,8 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. KONFIGURASI KEMITRAAN & KONTAK
   // =========================================================================
   const CONFIG = {
-    whatsappNumber: "6285737304252",
-    whatsappDisplay: "+62 857-3730-4252",
+    whatsappNumber: "6282359637321",
+    whatsappDisplay: "+62 823-5963-7321",
     email: "sayyidahmed86@gmail.com",
     youtubeVideoId: "UhSJwrgIjIU" // Video profil YouTube resmi Anda
   };
@@ -1615,7 +1615,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
   var cards = Array.prototype.slice.call(document.querySelectorAll(".product-service-card[data-layanan]"));
   if (!modal || !modalBody || !cards.length) return;
 
-  var WA_NUMBER = "6285737304252";
+  var WA_NUMBER = "6282359637321";
   var lastFocusedCard = null;
 
   var LAYANAN_DATA = {
