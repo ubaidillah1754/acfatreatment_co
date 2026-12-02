@@ -49,6 +49,7 @@
 
   /* 5. Typography */
   --font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Poppins', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* 6. Rounded Radii */
   --radius-sm: 8px;
@@ -170,9 +171,12 @@ h6 {
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
-h1,
-h2 {
+h1 {
   font-weight: 500;
+}
+
+h2 {
+  font-weight: 700;
 }
 
 h3,
@@ -184,12 +188,18 @@ h6 {
 }
 
 h1 em,
-h2 em,
-h1 strong,
-h2 strong {
+h1 strong {
   font-style: normal;
   color: #003C9E;
   font-weight: 600;
+  text-shadow: none;
+}
+
+h2 em,
+h2 strong {
+  font-style: normal;
+  color: #003C9E;
+  font-weight: 700;
   text-shadow: none;
 }
 
@@ -5255,24 +5265,38 @@ h6 {
   letter-spacing: -0.02em;
 }
 
-h1,
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
 h2 {
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 800;
 }
 
 h1 em,
-h2 em,
 h1 strong,
-h2 strong,
 .headline-glow,
 .hero-headline-centered strong {
   color: var(--accent);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 800;
+  -webkit-text-fill-color: currentColor;
+}
+
+h2 em,
+h2 strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 800;
   -webkit-text-fill-color: currentColor;
 }
 
 .hero-headline-centered {
   color: var(--text-heading);
+  font-family: var(--font-display);
+  font-weight: 800;
 }
 
 .brand-text {
@@ -5533,8 +5557,11 @@ th,
 
 .hero.hero-split .hero-headline-centered {
   margin: 0 0 24px;
-  font-size: clamp(32px, 3.9vw, 52px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 3.5vw, 46px);
   line-height: 1.15;
+  letter-spacing: -0.025em;
   max-width: none;
 }
 
@@ -5737,5 +5764,495 @@ th,
 
   .ekosistem-pillar-nav {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   GALERI 6 FOTO MITRA (GRID 3x2 BERSIH TANPA TEKS)
+   ========================================================================== */
+.mitra-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 860px;
+  width: 100%;
+  margin: 26px auto 12px;
+}
+
+.mitra-photo-item {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-deep);
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1),
+    box-shadow 0.3s cubic-bezier(0.2, 0.9, 0.25, 1),
+    border-color 0.2s ease;
+}
+
+.mitra-photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mitra-photo-item:hover {
+  border-color: rgba(0, 60, 158, 0.32);
+  box-shadow: var(--shadow-card);
+}
+
+.mitra-photo-item:hover img {
+  transform: scale(1.04);
+}
+
+@media (max-width: 768px) {
+  .mitra-photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 20px auto 8px;
+  }
+
+  .mitra-photo-item {
+    border-radius: 12px;
+  }
+}
+
+/* ==========================================================================
+   BENCHMARK ANGKA OUTLET (ACFA BRAND BLUE CONTRAST BAND)
+   ========================================================================== */
+.outlet-metrics-section {
+  background: linear-gradient(180deg, #003C9E 0%, #002D78 100%);
+  padding: 72px 0 76px;
+  color: #FFFFFF;
+  position: relative;
+}
+
+.outlet-metrics-section .outlet-metrics-header h2 {
+  color: #FFFFFF;
+  font-size: clamp(30px, 4.2vw, 50px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 680px;
+  margin: 0;
+}
+
+.outlet-metrics-section .outlet-metrics-header p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 560px;
+  margin: 16px 0 0;
+}
+
+.outlet-metrics-divider {
+  position: relative;
+  margin: 38px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.outlet-metrics-dot {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+}
+
+.outlet-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.outlet-metric-item {
+  padding: 28px 26px 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.outlet-metric-item:first-child {
+  padding-left: 0;
+}
+
+.outlet-metric-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.outlet-metric-item .metric-num {
+  font-size: clamp(38px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.outlet-metric-item .metric-num sup {
+  font-size: 0.48em;
+  font-weight: 800;
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+.outlet-metric-item .metric-desc {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 225px;
+}
+
+@media (max-width: 900px) {
+  .outlet-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .outlet-metric-item:nth-child(odd) {
+    padding-left: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .outlet-metric-item:nth-child(even) {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .outlet-metric-item:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    padding-bottom: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .outlet-metrics-section {
+    padding: 56px 0 60px;
+  }
+
+  .outlet-metrics-divider {
+    margin-top: 32px;
+  }
+
+  .outlet-metric-item {
+    padding: 20px 14px 18px;
+  }
+
+  .outlet-metric-item .metric-num {
+    font-size: 36px;
+  }
+
+  .outlet-metric-item .metric-desc {
+    font-size: 12.5px;
+    margin-top: 10px;
+  }
+}
+
+/* ==========================================================================
+   EVENT WITH COMMUNITY (KOLASE 8 FOTO: 3 + 2 + 3 DESKTOP, 2x4 MOBILE)
+   ========================================================================== */
+.event-showcase-block {
+  padding-top: 8px;
+}
+
+.event-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.event-title-lockup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.event-title-lockup h3 {
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: #003C9E;
+  margin: 0;
+}
+
+.event-title-lockup span {
+  align-self: flex-end;
+  margin-top: 4px;
+  margin-right: -46px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #003C9E;
+  text-transform: uppercase;
+}
+
+.event-collage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1fr;
+  gap: 14px;
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.event-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.event-photo-card {
+  position: relative;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-deep);
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1),
+    box-shadow 0.3s cubic-bezier(0.2, 0.9, 0.25, 1),
+    border-color 0.2s ease;
+}
+
+.event-col--side .event-photo-card {
+  aspect-ratio: 4 / 3;
+}
+
+.event-col--center .event-photo-card {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.event-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.event-photo-card:hover {
+  border-color: rgba(0, 60, 158, 0.36);
+  box-shadow: var(--shadow-card);
+}
+
+.event-photo-card:hover img {
+  transform: scale(1.04);
+}
+
+.event-collage-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.event-collage-footer span {
+  font-size: 15px;
+  font-weight: 700;
+  color: #003C9E;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 768px) {
+  .event-header {
+    margin-bottom: 18px;
+  }
+
+  .event-title-lockup {
+    align-items: center;
+  }
+
+  .event-title-lockup span {
+    align-self: center;
+    margin-right: 0;
+    font-size: 10px;
+  }
+
+  .event-collage-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .event-col {
+    display: contents;
+  }
+
+  .event-col--side .event-photo-card,
+  .event-col--center .event-photo-card {
+    flex: none;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+  }
+
+  .event-collage-footer {
+    margin-top: 16px;
+  }
+
+  .event-collage-footer span {
+    font-size: 14px;
+  }
+}
+
+/* ==========================================================================
+   LANGKAH BERGABUNG KEMITRAAN (ACFA BLUE CONTRAST + ARCH PHOTO)
+   ========================================================================== */
+.onboarding-steps-section {
+  background: linear-gradient(180deg, #003C9E 0%, #002D78 100%);
+  padding: 76px 0 80px;
+  color: #FFFFFF;
+  position: relative;
+  scroll-margin-top: 96px;
+}
+
+.onboarding-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.onboarding-header {
+  position: relative;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.onboarding-steps-section .onboarding-header h2 {
+  color: #FFFFFF;
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.onboarding-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+  margin-top: 16px;
+}
+
+.onboarding-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.onboarding-step-item {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.onboarding-step-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.onboarding-step-item .step-num {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.onboarding-steps-section .onboarding-step-item .step-body h3 {
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  margin: 0 0 7px 0;
+}
+
+.onboarding-step-item .step-body p {
+  color: rgba(255, 255, 255, 0.90);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (min-width: 901px) {
+  .onboarding-right-col {
+    position: sticky;
+    top: 100px;
+  }
+}
+
+.onboarding-arch-frame {
+  margin: 0;
+  width: 100%;
+  max-width: 470px;
+  margin-left: auto;
+  aspect-ratio: 4 / 4.7;
+  border-radius: 999px 999px 22px 22px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 24px 60px rgba(0, 20, 60, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.onboarding-arch-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .onboarding-steps-section {
+    padding: 56px 0 60px;
+  }
+
+  .onboarding-split-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .onboarding-right-col {
+    position: static;
+  }
+
+  .onboarding-arch-frame {
+    max-width: 380px;
+    margin: 0 auto;
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .onboarding-step-item {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px 0;
+  }
+
+  .onboarding-step-item .step-num {
+    font-size: 22px;
+  }
+
+  .onboarding-steps-section .onboarding-step-item .step-body h3 {
+    font-size: 17px;
+  }
+
+  .onboarding-step-item .step-body p {
+    font-size: 14px;
   }
 }

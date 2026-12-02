@@ -1614,9 +1614,11 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
     }
     if (modalTitle) {
       modalTitle.textContent = titleEl ? titleEl.textContent.trim() : "";
+      modalTitle.style.display = "block";
     }
     if (modalDesc) {
       modalDesc.textContent = descEl ? descEl.textContent.trim() : "";
+      modalDesc.style.display = "block";
     }
 
     lastFocusedCard = card;
@@ -1625,7 +1627,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
     document.body.classList.add("modal-open");
     if (window.lenis) window.lenis.stop();
 
-    if (closeBtn) closeBtn.focus();
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
 
   function closeGalleryLightbox() {
@@ -1639,7 +1641,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
     }
 
     if (lastFocusedCard) {
-      lastFocusedCard.focus();
+      lastFocusedCard.focus({ preventScroll: true });
       lastFocusedCard = null;
     }
   }
