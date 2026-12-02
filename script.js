@@ -25,7 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
       smoothWheel: true,
       wheelMultiplier: 0.85, // Memperlambat wheel agar tidak melompat cepat dan terasa berbobot
       touchMultiplier: 1.5,
-      infinite: false
+      infinite: false,
+      prevent: (node) => Boolean(node && node.closest && node.closest("[data-lenis-prevent], .ekosistem-modal"))
     });
 
     window.lenis = lenisInstance;
@@ -77,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
   const videoTimeStatus = document.getElementById("videoTimeStatus");
   if (videoTimeStatus) {
-    videoTimeStatus.textContent = "HD 1080P · RESMI";
+    videoTimeStatus.textContent = "HD 1080p";
   }
 
   const youtubeIframe = document.getElementById("youtubePlayerIframe");
@@ -427,7 +428,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
       pinWrap.classList.add("gallery-native");
 
       const hintText = pinWrap.querySelector(".gallery-3d-hint span:last-child");
-      if (hintText) hintText.textContent = "GESER KARTU UNTUK MENJELAJAH";
+      if (hintText) hintText.textContent = "Geser kartu untuk menjelajah";
 
       const scroller = viewport || track;
       let current = 0;
@@ -904,10 +905,12 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
     if (!track) return;
 
     const cards = Array.from(track.querySelectorAll(".ekosistem-card"));
+    const pillarBtns = Array.from(document.querySelectorAll("#ekosistem .ekosistem-pillar-btn"));
     const prevBtn = document.getElementById("ekosistemPrev");
     const nextBtn = document.getElementById("ekosistemNext");
     const dotsWrap = document.getElementById("ekosistemDots");
     const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll(".ekosistem-dot")) : [];
+    const desktopSplitMQ = window.matchMedia("(min-width: 901px)");
 
     const modal = document.getElementById("ekosistemModal");
     const modalBackdrop = document.getElementById("ekosistemModalBackdrop");
@@ -916,17 +919,17 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
 
     const EKOSISTEM_DATA = [
       {
-        tag: "01 / LAYANAN & RETAIL",
+        tag: "01 / Layanan & retail",
         title: "ACFA Treatment Co",
         desc: "Lini bisnis utama yang bergerak di bidang jasa perawatan bergaransi serta penjualan produk perawatan mandiri untuk pasar produktif.",
         points: [
           "Layanan cuci dan reparasi sepatu, tas, topi, helm, koper, hingga aksesoris.",
-          "Memiliki 13 cabang operasional aktif di berbagai kota Indonesia dengan 10.000++ klien.",
+          "Memiliki 13 cabang operasional aktif di berbagai kota Indonesia dengan 10.000+ klien.",
           "Memproduksi lini parfum eksklusif De'Acfa dengan tagline \"Exclusive Care For Your Favorite Items\"."
         ]
       },
       {
-        tag: "02 / SUPPLIER CHEMICAL",
+        tag: "02 / Supplier chemical",
         title: "Acfalabs",
         desc: "Divisi penyedia bahan baku kimia dan formulasi khusus untuk memastikan setiap cabang menghasilkan kualitas perawatan yang seragam.",
         points: [
@@ -936,7 +939,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
         ]
       },
       {
-        tag: "03 / MANUFAKTUR MESIN",
+        tag: "03 / Manufaktur mesin",
         title: "Acfa Machina",
         desc: "Unit manufaktur peralatan yang merancang dan memproduksi mesin pendukung operasional cuci dan reparasi sepatu.",
         points: [
@@ -954,9 +957,14 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
     let scrollStart = 0;
     let isPointerDown = false;
 
-    // Helper: Scroll card to center
+    // Helper: Scroll card to center (mobile carousel) or vertical target (desktop split)
     function scrollToCard(index) {
       if (index < 0 || index >= cards.length) return;
+      if (desktopSplitMQ.matches) {
+        track.scrollLeft = 0;
+        setActiveCard(index);
+        return;
+      }
       const card = cards[index];
       const cardCenter = card.offsetLeft + card.offsetWidth / 2;
       const trackCenter = track.clientWidth / 2;
@@ -980,6 +988,10 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
         c.setAttribute("aria-selected", isActive ? "true" : "false");
       });
 
+      pillarBtns.forEach((btn, i) => {
+        btn.classList.toggle("is-active", i === index);
+      });
+
       dots.forEach((dot, i) => {
         const isActive = i === index;
         dot.classList.toggle("active", isActive);
@@ -990,9 +1002,10 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
       if (nextBtn) nextBtn.disabled = index === cards.length - 1;
     }
 
-    // Detect closest card to center during scroll
+    // Detect closest card to center during horizontal scroll (mobile/tablet)
     let scrollTimeout = null;
     function onTrackScroll() {
+      if (desktopSplitMQ.matches) return;
       if (scrollTimeout) cancelAnimationFrame(scrollTimeout);
       scrollTimeout = requestAnimationFrame(() => {
         const trackCenter = track.scrollLeft + track.clientWidth / 2;
@@ -1016,8 +1029,54 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
 
     track.addEventListener("scroll", onTrackScroll, { passive: true });
 
-    // Desktop Mouse Drag Handling
+    // Sync sticky left pillar indicator while scrolling vertically on desktop
+    let pageScrollRaf = 0;
+    function syncSplitActiveOnScroll() {
+      pageScrollRaf = 0;
+      if (!desktopSplitMQ.matches) return;
+      const targetY = window.innerHeight * 0.38;
+      let closestIdx = 0;
+      let minDist = Infinity;
+
+      cards.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        const cardMid = rect.top + rect.height / 2;
+        const dist = Math.abs(cardMid - targetY);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = i;
+        }
+      });
+
+      if (closestIdx !== currentIndex) {
+        setActiveCard(closestIdx);
+      }
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!desktopSplitMQ.matches || pageScrollRaf) return;
+      pageScrollRaf = requestAnimationFrame(syncSplitActiveOnScroll);
+    }, { passive: true });
+
+    // Pillar nav clicks on desktop smoothly scroll to the matching card
+    pillarBtns.forEach((btn, i) => {
+      btn.addEventListener("click", () => {
+        const card = cards[i];
+        if (!card) return;
+        setActiveCard(i);
+        const navOffset = 110 * pageZoom();
+        if (window.lenis) {
+          window.lenis.scrollTo(card, { offset: -navOffset, duration: 1.0 });
+        } else {
+          const y = card.getBoundingClientRect().top + window.pageYOffset - navOffset;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+      });
+    });
+
+    // Desktop Mouse Drag Handling (mobile/tablet carousel mode only)
     track.addEventListener("mousedown", (e) => {
+      if (desktopSplitMQ.matches) return;
       isPointerDown = true;
       hasDragged = false;
       startX = e.pageX;
@@ -1074,7 +1133,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
       }
     }, { passive: true });
 
-    // Card Click: Inactive card -> scroll to center; Active card -> open modal
+    // Card Click: Desktop split -> 1-click opens modal directly; Mobile carousel -> inactive centers, active opens modal
     cards.forEach((card, i) => {
       card.addEventListener("click", (e) => {
         if (isDragging || hasDragged || touchDragged) {
@@ -1082,9 +1141,23 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
           return;
         }
 
+        if (desktopSplitMQ.matches) {
+          setActiveCard(i);
+          openModal(i);
+          return;
+        }
+
         if (i !== currentIndex) {
           scrollToCard(i);
         } else {
+          openModal(i);
+        }
+      });
+
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setActiveCard(i);
           openModal(i);
         }
       });
@@ -1172,6 +1245,12 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
         closeModal();
       }
     });
+
+    if (desktopSplitMQ.addEventListener) {
+      desktopSplitMQ.addEventListener("change", () => {
+        scrollToCard(0);
+      });
+    }
 
     // Initial positioning
     window.addEventListener("load", () => {
@@ -1620,7 +1699,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
 
   var LAYANAN_DATA = {
     "shoe-care": {
-      tag: "01 / SHOE CARE",
+      tag: "01 / Shoe care",
       title: "Shoe Care",
       desc: "Layanan perawatan sepatu harian hingga kolektor, didukung rangkaian formula Acfalabs yang aman menjaga lem, warna, dan tekstur material.",
       points: [
@@ -1631,7 +1710,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
       ]
     },
     "helmet-care": {
-      tag: "02 / HELMET CARE",
+      tag: "02 / Helmet care",
       title: "Helmet Care",
       desc: "Perawatan helm menyeluruh dari busa interior hingga kilap cangkang luar dan kejernihan visor dengan formula antibakteri.",
       points: [
@@ -1642,7 +1721,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
       ]
     },
     "koper-care": {
-      tag: "03 / KOPER CARE",
+      tag: "03 / Koper care",
       title: "Koper Care",
       desc: "Solusi perawatan koper kabin hingga bagasi besar setelah perjalanan jauh, mengangkat noda bandara dan menjaga kelancaran mekanik koper.",
       points: [
@@ -1653,7 +1732,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
       ]
     },
     "stroller-care": {
-      tag: "04 / STROLLER CARE",
+      tag: "04 / Stroller care",
       title: "Stroller Care",
       desc: "Perawatan khusus perlengkapan bayi dengan standar kebersihan ekstra, memastikan setiap bagian aman untuk kulit sensitif anak.",
       points: [
@@ -1664,7 +1743,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
       ]
     },
     "topi-care": {
-      tag: "05 / TOPI CARE",
+      tag: "05 / Topi care",
       title: "Topi Care",
       desc: "Pembersihan presisi untuk topi snapback, baseball cap, hingga bucket hat tanpa mengubah bentuk mahkota maupun merusak karton visor.",
       points: [
@@ -1675,7 +1754,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
       ]
     },
     "bag-care": {
-      tag: "06 / BAG CARE",
+      tag: "06 / Bag care",
       title: "Bag Care",
       desc: "Perawatan lengkap tas kasual, ransel kerja, hingga tas kulit premium dengan kontrol kelembapan dan proteksi anti-jamur.",
       points: [
@@ -1778,6 +1857,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
   var modal = document.getElementById("bepModal");
   if (!openBtn || !modal) return;
 
+  var dialog = modal.querySelector(".ekosistem-modal-dialog");
   var backdrop = document.getElementById("bepModalBackdrop");
   var closeBtn = document.getElementById("bepModalClose");
   var dismissBtn = document.getElementById("bepModalDismissBtn");
@@ -1796,6 +1876,8 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
       panel.classList.toggle("is-active", active);
       panel.hidden = !active;
     });
+
+    if (dialog) dialog.scrollTop = 0;
   }
 
   function openBepModal() {
@@ -1804,7 +1886,8 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
     if (window.lenis) window.lenis.stop();
-    if (closeBtn) closeBtn.focus();
+    if (dialog) dialog.scrollTop = 0;
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
 
   function closeBepModal() {

@@ -25,7 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
       smoothWheel: true,
       wheelMultiplier: 0.85, // Memperlambat wheel agar tidak melompat cepat dan terasa berbobot
       touchMultiplier: 1.5,
-      infinite: false
+      infinite: false,
+      prevent: (node) => Boolean(node && node.closest && node.closest("[data-lenis-prevent], .ekosistem-modal"))
     });
 
     window.lenis = lenisInstance;
@@ -55,8 +56,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. KONFIGURASI KEMITRAAN & KONTAK
   // =========================================================================
   const CONFIG = {
-    whatsappNumber: "62881027481001",
-    whatsappDisplay: "+62 881-0274-81001",
+    whatsappNumber: "6282359637321",
+    whatsappDisplay: "+62 823-5963-7321",
     email: "sayyidahmed86@gmail.com",
     youtubeVideoId: "UhSJwrgIjIU" // Video profil YouTube resmi Anda
   };
@@ -1615,7 +1616,7 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
   var cards = Array.prototype.slice.call(document.querySelectorAll(".product-service-card[data-layanan]"));
   if (!modal || !modalBody || !cards.length) return;
 
-  var WA_NUMBER = "62881027481001";
+  var WA_NUMBER = "6282359637321";
   var lastFocusedCard = null;
 
   var LAYANAN_DATA = {
@@ -1766,6 +1767,78 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
   window.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && modal.classList.contains("is-open")) {
       closeLayananModal();
+    }
+  });
+})();
+
+// =========================================================================
+// SIMULASI BEP & KOMPARASI MODAL (#paket)
+// =========================================================================
+(function () {
+  var openBtn = document.getElementById("openBepModalBtn");
+  var modal = document.getElementById("bepModal");
+  if (!openBtn || !modal) return;
+
+  var dialog = modal.querySelector(".ekosistem-modal-dialog");
+  var backdrop = document.getElementById("bepModalBackdrop");
+  var closeBtn = document.getElementById("bepModalClose");
+  var dismissBtn = document.getElementById("bepModalDismissBtn");
+  var tabBtns = Array.prototype.slice.call(modal.querySelectorAll("[data-bep-tab]"));
+  var tabPanels = Array.prototype.slice.call(modal.querySelectorAll("[data-bep-panel]"));
+
+  function setActiveBepTab(tabKey) {
+    tabBtns.forEach(function (btn) {
+      var active = btn.getAttribute("data-bep-tab") === tabKey;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    tabPanels.forEach(function (panel) {
+      var active = panel.getAttribute("data-bep-panel") === tabKey;
+      panel.classList.toggle("is-active", active);
+      panel.hidden = !active;
+    });
+
+    if (dialog) dialog.scrollTop = 0;
+  }
+
+  function openBepModal() {
+    setActiveBepTab("bep-komparasi");
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    if (window.lenis) window.lenis.stop();
+    if (dialog) dialog.scrollTop = 0;
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function closeBepModal() {
+    if (!modal.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+
+    if (!document.querySelector(".ekosistem-modal.is-open")) {
+      document.body.classList.remove("modal-open");
+      if (window.lenis) window.lenis.start();
+    }
+
+    openBtn.focus();
+  }
+
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setActiveBepTab(btn.getAttribute("data-bep-tab"));
+    });
+  });
+
+  openBtn.addEventListener("click", openBepModal);
+  if (closeBtn) closeBtn.addEventListener("click", closeBepModal);
+  if (dismissBtn) dismissBtn.addEventListener("click", closeBepModal);
+  if (backdrop) backdrop.addEventListener("click", closeBepModal);
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      closeBepModal();
     }
   });
 })();
