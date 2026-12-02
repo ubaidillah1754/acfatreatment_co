@@ -5289,7 +5289,6 @@ h2 strong,
 .modal-header-tag,
 .package-badge,
 .branch-badge,
-.founder-badge,
 .gallery-3d-hint,
 .announcement-badge,
 .video-top small {
@@ -5298,6 +5297,17 @@ h2 strong,
   letter-spacing: 0;
   text-transform: none;
   color: var(--text-secondary);
+}
+
+.founder-badge {
+  background: #003C9E;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  box-shadow: 0 6px 16px rgba(10, 22, 48, 0.35);
 }
 
 .hero-tagline-center {
