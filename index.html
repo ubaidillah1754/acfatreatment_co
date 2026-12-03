@@ -2,6 +2,7 @@
 <html lang="id">
 
 <head>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description"
@@ -1476,45 +1477,53 @@
     </section>
 
     <!-- ==================== 5. FORMULIR PENDAFTARAN & KONSULTASI WHATSAPP ==================== -->
-    <section class="contact-section" id="daftar">
-      <div class="section-wrap contact-inner">
-        <div class="reveal-item">
-          <p class="eyebrow">Langkah mudah bergabung</p>
-          <h2>Konsultasi Kemitraan<br><em>Langsung via WhatsApp.</em></h2>
-          <p class="contact-subdesc">Cukup masukkan nama dan kota Anda, lalu langsung terhubung ke WhatsApp tim
-            kemitraan kami untuk konsultasi gratis &amp; info lengkap.</p>
+   <section class="contact-section" id="daftar">
+  <div class="section-wrap contact-inner">
+    <div class="reveal-item">
+      <p class="eyebrow">Langkah mudah bergabung</p>
+      <h2>Konsultasi Kemitraan<br><em>Langsung via WhatsApp.</em></h2>
+      <p class="contact-subdesc">Cukup masukkan nama dan kota Anda, lalu langsung terhubung ke WhatsApp tim
+        kemitraan kami untuk konsultasi gratis &amp; info lengkap.</p>
+    </div>
+
+    <div class="consultation-box reveal-item">
+      <form class="consultation-form" id="partnerInquiryForm">
+        <div class="form-title">
+          <h3>Konsultasi Kemitraan</h3>
+          <p>Masukkan nama &amp; kota Anda untuk langsung tersambung ke WhatsApp kami.</p>
         </div>
 
-        <div class="consultation-box reveal-item">
-          <form class="consultation-form" id="partnerInquiryForm">
-            <div class="form-title">
-              <h3>Konsultasi Kemitraan</h3>
-              <p>Masukkan nama &amp; kota Anda untuk langsung tersambung ke WhatsApp kami.</p>
-            </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="formName">Nama *</label>
+            <input type="text" id="formName" name="name" placeholder="Contoh: Budi Pratama" required>
+          </div>
 
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="formName">Nama *</label>
-                <input type="text" id="formName" name="name" placeholder="Contoh: Budi Pratama" required>
-              </div>
-
-              <div class="form-group">
-                <label for="formCity">Kota / Domisili *</label>
-                <input type="text" id="formCity" name="city" placeholder="Contoh: Surabaya" required>
-              </div>
-            </div>
-
-            <div class="form-action-row">
-              <button type="submit" class="btn btn-primary contact-submit-btn">
-                Kirim &amp; Chat WhatsApp <span>↗</span>
-              </button>
-            </div>
-          </form>
+          <div class="form-group">
+            <label for="formCity">Kota / Domisili *</label>
+            <input type="text" id="formCity" name="city" placeholder="Contoh: Surabaya" required>
+          </div>
         </div>
 
-        <div class="contact-note">KONSULTASI GRATIS · TANPA KOMITMEN AWAL · RESPON CEPAT</div>
-      </div>
-    </section>
+        <!-- Widget CAPTCHA Cloudflare Turnstile -->
+        <div class="form-group" style="margin-top: 14px;">
+          <div class="cf-turnstile" data-sitekey="SITE_KEY_ANDA" data-theme="light"></div>
+          <small id="captchaError" style="color: #dc2626; display: none; margin-top: 6px;">
+            Silakan centang verifikasi keamanan terlebih dahulu.
+          </small>
+        </div>
+
+        <div class="form-action-row">
+          <button type="submit" class="btn btn-primary contact-submit-btn">
+            Kirim &amp; Chat WhatsApp <span>↗</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="contact-note">KONSULTASI GRATIS · TANPA KOMITMEN AWAL · RESPON CEPAT</div>
+  </div>
+</section>
 
     <!-- ==================== EKOSISTEM MODAL DETAIL ==================== -->
     <div class="ekosistem-modal" id="ekosistemModal" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1"
