@@ -1922,3 +1922,32 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
     }
   });
 })();
+document.getElementById("partnerInquiryForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById("formName").value.trim();
+  const city = document.getElementById("formCity").value.trim();
+  const captchaError = document.getElementById("captchaError");
+
+  // Ambil token hasil verifikasi Cloudflare Turnstile
+  const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value;
+
+  if (!turnstileToken) {
+    captchaError.style.display = "block";
+    return; // Hentikan proses jika CAPTCHA belum terverifikasi
+  }
+
+  captchaError.style.display = "none";
+
+  // Susun pesan WhatsApp
+  const phoneNumber = "6281234567890"; // Ganti dengan nomor WhatsApp admin Anda
+  const message = `Halo tim kemitraan, saya ${name} dari ${city} ingin konsultasi kemitraan.`;
+  const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+  // Reset CAPTCHA agar tidak bisa dipakai ulang berulang kali
+  if (window.turnstile) {
+    window.turnstile.reset();
+  }
+
+  window.open(waUrl, "_blank", "noopener,noreferrer");
+});
