@@ -452,6 +452,73 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
   })();
 
   // =========================================================================
+  // 8.6. WORD PULL UP — ANIMASI JUDUL SECTION (H1, H2, JUDUL BLOK H3)
+  // =========================================================================
+  (function initWordPullUp() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const headings = document.querySelectorAll("h1, h2, .block-title h3, .event-title-lockup h3");
+    if (!headings.length) return;
+
+    const STEP = 80; // jeda antar kata (ms)
+
+    // Pecah teks per kata, tag di dalam (em, strong) dipertahankan, <br> tetap
+    function splitWords(root, counter) {
+      Array.from(root.childNodes).forEach((node) => {
+        if (node.nodeType === 3) {
+          const parts = node.nodeValue.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement("span");
+              span.className = "wpu-word";
+              span.setAttribute("aria-hidden", "true");
+              span.style.transitionDelay = `${counter.i++ * STEP}ms`;
+              span.textContent = part;
+              frag.appendChild(span);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === 1 && node.tagName !== "BR") {
+          splitWords(node, counter);
+        }
+      });
+    }
+
+    headings.forEach((h) => {
+      const clone = h.cloneNode(true);
+      clone.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
+      const label = clone.textContent.replace(/\s+/g, " ").trim();
+      h.setAttribute("aria-label", label);
+      splitWords(h, { i: 0 });
+      h.classList.add("wpu-ready");
+
+      // Hindari tabrakan dengan animasi reveal-item pada wadahnya
+      const host = h.closest(".reveal-item");
+      if (host) host.classList.add("wpu-host");
+    });
+
+    if (!("IntersectionObserver" in window)) {
+      headings.forEach((h) => h.classList.add("wpu-in"));
+      return;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("wpu-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4, rootMargin: "0px 0px -40px 0px" });
+
+    headings.forEach((h) => io.observe(h));
+  })();
+
+  // =========================================================================
   // 9. TAHUN COPYRIGHT
   // =========================================================================
   const yearEl = document.getElementById("year");
