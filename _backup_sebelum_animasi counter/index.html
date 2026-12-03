@@ -2,16 +2,18 @@
 <html lang="id">
 
 <head>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description"
     content="Peluang Kemitraan Bisnis Treatment acfatreatment — Sepatu, Helm, Koper, dan Stroller. Paket usaha lengkap dengan pelatihan sampai siap operasi.">
   <title>acfatreatment — Peluang Kemitraan Bisnis Treatment</title>
 
-  <!-- Google Font: Plus Jakarta Sans -->
+  <!-- Google Font: Plus Jakarta Sans & Poppins (Display Bold/Black) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@700;800;900&display=swap"
     rel="stylesheet">
 
   <!-- Referrer Policy untuk YouTube Embed & Media -->
@@ -69,7 +71,7 @@
     <section class="hero hero-centered hero-split section-wrap" id="home">
       <div class="hero-center-content reveal-item">
         <div class="hero-tagline-center">
-          <span>Peluang usaha treatment 4-in-1</span>
+          <span></span>
         </div>
 
         <h1 class="hero-headline-centered">
@@ -223,288 +225,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ==================== 3D HORIZONTAL SCROLL GALLERY (SUPAH.IT COVERFLOW) ==================== -->
-    <div class="gallery-3d-scroll" id="gallery3dScroll">
-      <div class="gallery-3d-pin-wrap" id="gallery3dPinWrap">
-        <div class="gallery-3d-stage" id="gallery3dStage">
-
-          <!-- Gallery Sub-Header (Hint & Counter) -->
-          <div class="gallery-3d-header">
-            <div class="gallery-3d-hint">
-
-              <span>Scroll atau geser kartu untuk menjelajah</span>
-            </div>
-            <div class="gallery-3d-nav">
-              <button class="gallery-nav-btn prev" id="galleryPrevBtn" aria-label="Mitra sebelumnya" disabled>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-              </button>
-              <div class="gallery-3d-counter">
-                <span class="active-index" id="galleryActiveIdx">01</span>
-                <span class="counter-divider">/</span>
-                <span class="total-index">07</span>
-              </div>
-              <button class="gallery-nav-btn next" id="galleryNextBtn" aria-label="Mitra berikutnya">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- 3D Perspective Viewport -->
-          <div class="gallery-3d-viewport" id="gallery3dViewport">
-            <ul class="gallery-3d-track" id="gallery3dTrack">
-
-              <!-- Card 1 -->
-              <li class="gallery-3d-card" data-index="0">
-                <div class="card-glass-glow"></div>
-                <div class="card-top-row">
-                  <span class="card-num">01</span>
-                </div>
-                <div class="card-profit-box">
-                  <span class="profit-box-label">Rata-rata Omzet Gerai:</span>
-                  <strong class="profit-box-value">Rp 28.000.000 - Rp 35.000.000 <small>/ Bulan</small></strong>
-                </div>
-                <blockquote class="card-quote">
-                  "Awalnya ragu buka usaha jasa karena takut lama baliknya, tapi ternyata perputaran ordernya lumayan
-                  kencang. Alhamdulillah nggak sampai setahun modal awal udah ketutup dan sekarang tinggal jalanin
-                  profitnya."
-                </blockquote>
-                <div class="card-profile">
-                  <div class="avatar-wrap">
-                    <img src="asset/mitra-1.jpg" alt="Foto Mitra Kak Atok Ponorogo & Madiun" class="profile-photo">
-                  </div>
-                  <div class="profile-meta">
-                    <h4 class="profile-name">Kak Atok <strong>Ponorogo & Madiun
-                      </strong>
-                    </h4>
-                    <p class="profile-location"><svg class="pin-icon" width="14" height="14" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg> Mitra Gerai Ponorogo & Madiun</p>
-                    <div class="profile-stars">★★★★★ <span class="rating-note">(BEP Bulan ke-4)</span></div>
-                  </div>
-                </div>
-              </li>
-
-              <!-- Card 2 -->
-              <li class="gallery-3d-card" data-index="1">
-                <div class="card-glass-glow"></div>
-                <div class="card-top-row">
-                  <span class="card-num">02</span>
-                </div>
-                <div class="card-profit-box banner-green">
-                  <span class="profit-box-label">Estimasi Laba Bersih:</span>
-                  <strong class="profit-box-value">Rp 16.500.000 - Rp 21.000.000 <small>/ Bulan</small></strong>
-                </div>
-                <blockquote class="card-quote">
-                  "Dari awal ngobrol soal kemitraan sampai opening, timnya kelihatan rapi dan profesional. Janji-janji
-                  pas presentasi sesuai sama realita pas operasional jalan."
-                </blockquote>
-                <div class="card-profile">
-                  <div class="avatar-wrap">
-                    <img src="asset/mitra 2 .jpeg" alt="Foto Mitra Zidan Surabaya" class="profile-photo">
-                  </div>
-                  <div class="profile-meta">
-                    <h4 class="profile-name">Kak Zidan <strong>Surabaya</strong></h4>
-                    <p class="profile-location"><svg class="pin-icon" width="14" height="14" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg> Mitra Gerai Surabaya</p>
-                    <div class="profile-stars">★★★★★ <span class="rating-note">(Omzet Stabil)</span></div>
-                  </div>
-                </div>
-              </li>
-
-              <!-- Card 3 -->
-              <li class="gallery-3d-card" data-index="2">
-                <div class="card-glass-glow"></div>
-                <div class="card-top-row">
-                  <span class="card-num">03</span>
-                </div>
-                <div class="card-profit-box banner-yellow">
-                  <span class="profit-box-label">Kecepatan Balik Modal:</span>
-                  <strong class="profit-box-value">BEP Tercapai dalam 3,5 Bulan</strong>
-                </div>
-                <blockquote class="card-quote">
-                  "Sistemnya udah jelas dari awal, mulai dari alur kerja sampai pencatatannya. Jadi kita nggak
-                  nebak-nebak lagi pas jalanin di lapangan, jauh lebih tenang."
-                </blockquote>
-                <div class="card-profile">
-                  <div class="avatar-wrap">
-                    <img src="asset/mitra 5.jpg" alt="Foto Mitra Kak Rafli Malang" class="profile-photo">
-                  </div>
-                  <div class="profile-meta">
-                    <h4 class="profile-name">Kak Rafli <strong>Malang</strong></h4>
-                    <p class="profile-location"><svg class="pin-icon" width="14" height="14" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg> Mitra Gerai Malang</p>
-                    <div class="profile-stars">★★★★★ <span class="rating-note">(Ekspansi Layanan)</span></div>
-                  </div>
-                </div>
-              </li>
-
-              <!-- Card 4 -->
-              <li class="gallery-3d-card" data-index="3">
-                <div class="card-glass-glow"></div>
-                <div class="card-top-row">
-                  <span class="card-num">04</span>
-                </div>
-                <div class="card-profit-box">
-                  <span class="profit-box-label">Volume Order Repeat Pelanggan:</span>
-                  <strong class="profit-box-value">350+ Pasang Sepatu &amp; Helm <small>/ Bln</small></strong>
-                </div>
-                <blockquote class="card-quote">
-                  "Yang paling bikin nyaman tuh adminnya sabar banget dan komunikatif. Tiap nanya soal SOP, hitungan,
-                  atau kendala harian selalu dijelasin pelan-pelan sampai paham, nggak dilepas gitu aja. Padahal
-                  sebenarnya semuanya sudah tertulis jelas, maklum ibu ibu hehe"
-                </blockquote>
-                <div class="card-profile">
-                  <div class="avatar-wrap">
-                    <img src="asset/mitra 4.jpg"
-                      onerror="this.onerror=null; this.src='https://i.ibb.co.com/JWhf7zm4/IMG-2380992338122125.jpg'"
-                      alt="Foto Mitra Ibu Siti Jombang" class="profile-photo">
-                  </div>
-                  <div class="profile-meta">
-                    <h4 class="profile-name">Ibu Siti <strong>Jombang</strong></h4>
-                    <p class="profile-location"><svg class="pin-icon" width="14" height="14" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg> Mitra Gerai Jombang</p>
-                    <div class="profile-stars">★★★★★ <span class="rating-note">(Komunitas &amp; Kampus)</span></div>
-                  </div>
-                </div>
-              </li>
-
-              <!-- Card 5 -->
-              <li class="gallery-3d-card" data-index="4">
-                <div class="card-glass-glow"></div>
-                <div class="card-top-row">
-                  <span class="card-num">05</span>
-                </div>
-                <div class="card-profit-box banner-green">
-                  <span class="profit-box-label">Layanan Keluarga &amp; Ibu Muda:</span>
-                  <strong class="profit-box-value">Laba Bersih Rp 18.000.000 - Rp 23.500.000 <small>/
-                      Bln</small></strong>
-                </div>
-                <blockquote class="card-quote">
-                  "Gue tipe orang yang males ribet ngurusin hal teknis dari nol. Di sini semuanya udah ada panduannya,
-                  suplai bahan aman, dan balik modalnya juga jauh lebih cepat dari perkiraan awal."
-                </blockquote>
-                <div class="card-profile">
-                  <div class="avatar-wrap">
-                    <img src="asset/foto-mitra.jpg"
-                      onerror="this.onerror=null; this.src='https://i.ibb.co.com/JWhf7zm4/IMG-2380992338122125.jpg'"
-                      alt="Foto MItra Pak Novri Jombang" class="profile-photo">
-                  </div>
-                  <div class="profile-meta">
-                    <h4 class="profile-name">Pak Novri <strong>Jombang</strong></h4>
-                    <p class="profile-location"><svg class="pin-icon" width="14" height="14" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg> Mitra Gerai Jombang</p>
-                    <div class="profile-stars">★★★★★ <span class="rating-note">(Spesialis Stroller &amp; Koper)</span>
-                    </div>
-                  </div>
-                </div>
-              </li>
-
-              <!-- Card 6 -->
-              <li class="gallery-3d-card" data-index="5">
-                <div class="card-glass-glow"></div>
-                <div class="card-top-row">
-                  <span class="card-num">06</span>
-                </div>
-                <div class="card-profit-box banner-yellow">
-                  <span class="profit-box-label">Efisiensi Biaya &amp; Balik Modal:</span>
-                  <strong class="profit-box-value">BEP Cepat di Bulan ke-3</strong>
-                </div>
-                <blockquote class="card-quote">
-                  "Padahal tadinya saya nol pengalaman di bidang ini, tapi karena adminnya rajin ngarahin dan materinya
-                  gampang dipahami, dalam beberapa minggu udah bisa nge-handle operasional dengan lancar."
-                </blockquote>
-                <div class="card-profile">
-                  <div class="avatar-wrap">
-                    <img src="asset/foto-mitra.jpg"
-                      onerror="this.onerror=null; this.src='https://i.ibb.co.com/JWhf7zm4/IMG-2380992338122125.jpg'"
-                      alt="Foto Mitra Pak Aslam Depok" class="profile-photo">
-                  </div>
-                  <div class="profile-meta">
-                    <h4 class="profile-name">Pak Aslam <strong>Depok</strong></h4>
-                    <p class="profile-location"><svg class="pin-icon" width="14" height="14" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg> Mitra Gerai Depok</p>
-                    <div class="profile-stars">★★★★★ <span class="rating-note">(Biaya Operasional Ringan)</span></div>
-                  </div>
-                </div>
-              </li>
-
-              <!-- Card 7 -->
-              <li class="gallery-3d-card" data-index="6">
-                <div class="card-glass-glow"></div>
-                <div class="card-top-row">
-                  <span class="card-num">07</span>
-                </div>
-                <div class="card-profit-box">
-                  <span class="profit-box-label">Rekor Omzet Cabang Luar Jawa:</span>
-                  <strong class="profit-box-value">Rp 32.000.000 - Rp 40.000.000 <small>/ Bulan</small></strong>
-                </div>
-                <blockquote class="card-quote">
-                  "Nggak cuma asal jual paket terus ditinggal, tapi beneran dibimbing biar usahanya jalan sehat dan
-                  awet. Buat yang nyari usaha dengan sistem aman dan balik modal masuk akal, ini worth it banget."
-                </blockquote>
-                <div class="card-profile">
-                  <div class="avatar-wrap">
-                    <img src="asset/foto-mitra.jpg"
-                      onerror="this.onerror=null; this.src='https://i.ibb.co.com/JWhf7zm4/IMG-2380992338122125.jpg'"
-                      alt="Foto kak gading Mojokerto" class="profile-photo">
-                  </div>
-                  <div class="profile-meta">
-                    <h4 class="profile-name">Kak gading <strong>Mojokerto</strong></h4>
-                    <p class="profile-location"><svg class="pin-icon" width="14" height="14" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg> Mitra Gerai Medan Mojokerto</p>
-                    <div class="profile-stars">★★★★★ <span class="rating-note">(Permintaan Pasar Tinggi)</span></div>
-                  </div>
-                </div>
-              </li>
-
-            </ul>
-          </div>
-
-          <!-- Bottom Progress Tracker -->
-          <div class="gallery-3d-footer">
-            <div class="gallery-3d-progress-track">
-              <div class="gallery-3d-progress-bar" id="galleryProgressBar"></div>
-            </div>
-          </div>
-
-        </div>
-
-      </div> <!-- /gallery-3d-pin-wrap -->
-    </div> <!-- /gallery-3d-scroll -->
 
     <!-- ==================== 2.5 MANFAAT KEMITRAAN ==================== -->
     <!-- ==================== 2.5 MANFAAT KEMITRAAN ==================== -->
@@ -791,7 +511,12 @@
             <div class="slider-dots" aria-hidden="true"></div>
           </div>
         </div>
-        <!-- ==================== EKOSISTEM BISNIS ==================== -->
+      </div> <!-- /section-wrap -->
+    </section><!-- /#portofolio (bagian 1) -->
+
+    <!-- ==================== EKOSISTEM BISNIS (DARK CONTRAST BAND) ==================== -->
+    <section class="ekosistem-band-section" id="ekosistem-band" aria-label="Ekosistem Bisnis">
+      <div class="section-wrap">
         <div class="showcase-block ekosistem-showcase-block" id="ekosistem">
           <div class="ekosistem-split-layout">
             <aside class="ekosistem-sticky-col">
@@ -940,6 +665,12 @@
             </div>
           </div>
         </div>
+      </div>
+    </section><!-- /ekosistem-band-section -->
+
+    <!-- ==================== PORTOFOLIO (LANJUTAN) ==================== -->
+    <section class="portfolio-showcase section-space" aria-label="Portofolio lanjutan">
+      <div class="section-wrap">
 
         <!-- B. PRODUK & LAYANAN KITA -->
         <div class="showcase-block showcase-layanan" id="showcaseLayanan">
@@ -1167,6 +898,59 @@
 
           <div class="event-collage-footer reveal-item">
             <span>50+ Community Event</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3.5 LANGKAH BERGABUNG KEMITRAAN (BLUE CONTRAST + ARCH PHOTO) ==================== -->
+    <section class="onboarding-steps-section" id="langkah-gabung" aria-label="Tahapan Bergabung Kemitraan">
+      <div class="section-wrap">
+        <div class="onboarding-split-grid">
+          <div class="onboarding-left-col">
+            <div class="onboarding-header reveal-item">
+              <h2>Anda memilih dan menyetujui lokasi.<br>Sisanya kami yang jalankan.</h2>
+              <span class="onboarding-dot" aria-hidden="true"></span>
+            </div>
+
+            <ol class="onboarding-list reveal-group">
+              <li class="onboarding-step-item reveal-item">
+                <span class="step-num">01</span>
+                <div class="step-body">
+                  <h3>Tanda jadi &amp; survei lokasi</h3>
+                  <p>DP Rp5–15 jt sesuai paket. Tim menyurvei ruko, Anda yang menyetujui.</p>
+                </div>
+              </li>
+              <li class="onboarding-step-item reveal-item">
+                <span class="step-num">02</span>
+                <div class="step-body">
+                  <h3>Kontrak, pengiriman &amp; pelunasan</h3>
+                  <p>Setelah ruko didapat, kontrak kerja sama, jadwal, dan SOP dijelaskan sebelum tanda tangan.</p>
+                </div>
+              </li>
+              <li class="onboarding-step-item reveal-item">
+                <span class="step-num">03</span>
+                <div class="step-body">
+                  <h3>Setup workshop sampai Grand Opening</h3>
+                  <p>Renovasi, pengadaan ±100 item, rekrutmen dan tes capster, media promosi.</p>
+                </div>
+              </li>
+              <li class="onboarding-step-item reveal-item">
+                <span class="step-num">04</span>
+                <div class="step-body">
+                  <h3>Operasional siap jalan &amp; terpantau</h3>
+                  <p>Buka 08:00–21:00 setiap hari. Setoran setiap hari, pelaporan dilakukan mingguan &amp; bulanan, dan
+                    bagi hasil
+                    berjenjang dimulai dari bulan ke-7.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="onboarding-right-col reveal-item reveal-scale">
+            <figure class="onboarding-arch-frame">
+              <img src="asset/foto-header.jpeg" alt="Outlet dan Tim Kemitraan ACFA Treatment" loading="lazy">
+            </figure>
           </div>
         </div>
       </div>
@@ -1422,45 +1206,53 @@
     </section>
 
     <!-- ==================== 5. FORMULIR PENDAFTARAN & KONSULTASI WHATSAPP ==================== -->
-    <section class="contact-section" id="daftar">
-      <div class="section-wrap contact-inner">
-        <div class="reveal-item">
-          <p class="eyebrow">Langkah mudah bergabung</p>
-          <h2>Konsultasi Kemitraan<br><em>Langsung via WhatsApp.</em></h2>
-          <p class="contact-subdesc">Cukup masukkan nama dan kota Anda, lalu langsung terhubung ke WhatsApp tim
-            kemitraan kami untuk konsultasi gratis &amp; info lengkap.</p>
+   <section class="contact-section" id="daftar">
+  <div class="section-wrap contact-inner">
+    <div class="reveal-item">
+      <p class="eyebrow">Langkah mudah bergabung</p>
+      <h2>Konsultasi Kemitraan<br><em>Langsung via WhatsApp.</em></h2>
+      <p class="contact-subdesc">Cukup masukkan nama dan kota Anda, lalu langsung terhubung ke WhatsApp tim
+        kemitraan kami untuk konsultasi gratis &amp; info lengkap.</p>
+    </div>
+
+    <div class="consultation-box reveal-item">
+      <form class="consultation-form" id="partnerInquiryForm">
+        <div class="form-title">
+          <h3>Konsultasi Kemitraan</h3>
+          <p>Masukkan nama &amp; kota Anda untuk langsung tersambung ke WhatsApp kami.</p>
         </div>
 
-        <div class="consultation-box reveal-item">
-          <form class="consultation-form" id="partnerInquiryForm">
-            <div class="form-title">
-              <h3>Konsultasi Kemitraan</h3>
-              <p>Masukkan nama &amp; kota Anda untuk langsung tersambung ke WhatsApp kami.</p>
-            </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="formName">Nama *</label>
+            <input type="text" id="formName" name="name" placeholder="Contoh: Budi Pratama" required>
+          </div>
 
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="formName">Nama *</label>
-                <input type="text" id="formName" name="name" placeholder="Contoh: Budi Pratama" required>
-              </div>
-
-              <div class="form-group">
-                <label for="formCity">Kota / Domisili *</label>
-                <input type="text" id="formCity" name="city" placeholder="Contoh: Surabaya" required>
-              </div>
-            </div>
-
-            <div class="form-action-row">
-              <button type="submit" class="btn btn-primary contact-submit-btn">
-                Kirim &amp; Chat WhatsApp <span>↗</span>
-              </button>
-            </div>
-          </form>
+          <div class="form-group">
+            <label for="formCity">Kota / Domisili *</label>
+            <input type="text" id="formCity" name="city" placeholder="Contoh: Surabaya" required>
+          </div>
         </div>
 
-        <div class="contact-note">KONSULTASI GRATIS · TANPA KOMITMEN AWAL · RESPON CEPAT</div>
-      </div>
-    </section>
+        <!-- Widget CAPTCHA Cloudflare Turnstile -->
+        <div class="form-group" style="margin-top: 14px;">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGduKETr4z2fCIR_" data-theme="light"></div>
+          <small id="captchaError" style="color: #dc2626; display: none; margin-top: 6px;">
+            Silakan centang verifikasi keamanan terlebih dahulu.
+          </small>
+        </div>
+
+        <div class="form-action-row">
+          <button type="submit" class="btn btn-primary contact-submit-btn">
+            Kirim &amp; Chat WhatsApp <span>↗</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="contact-note">KONSULTASI GRATIS · TANPA KOMITMEN AWAL · RESPON CEPAT</div>
+  </div>
+</section>
 
     <!-- ==================== EKOSISTEM MODAL DETAIL ==================== -->
     <div class="ekosistem-modal" id="ekosistemModal" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1"
@@ -1726,16 +1518,7 @@
           stroller dengan dukungan menyeluruh dari tim pusat.</p>
       </div>
 
-      <div class="footer-col">
-        <h5>Navigasi Halaman</h5>
-        <ul class="footer-links">
-          <li><a href="#home">Beranda &amp; Video</a></li>
-          <li><a href="#testimoni">Keuntungan Mitra</a></li>
-          <li><a href="#portofolio">Portofolio &amp; Event</a></li>
-          <li><a href="#paket">Paket Promo</a></li>
-          <li><a href="#daftar">Formulir Pendaftaran</a></li>
-        </ul>
-      </div>
+
 
       <div class="footer-col">
         <h5>Kontak Kemitraan</h5>

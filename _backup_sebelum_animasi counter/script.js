@@ -402,392 +402,6 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
   }
 
   // =========================================================================
-  // 8.5. 3D HORIZONTAL SCROLL GALLERY (SUPAH.IT 3D CARD STACK / COVERFLOW)
-  // =========================================================================
-  (function init3DHorizontalGallery() {
-    const pinWrap = document.getElementById("gallery3dPinWrap");
-    const track = document.getElementById("gallery3dTrack");
-    const viewport = document.getElementById("gallery3dViewport");
-    const cards = document.querySelectorAll(".gallery-3d-card");
-    const activeIdxEl = document.getElementById("galleryActiveIdx");
-    const progressBar = document.getElementById("galleryProgressBar");
-    const prevBtn = document.getElementById("galleryPrevBtn");
-    const nextBtn = document.getElementById("galleryNextBtn");
-
-    if (!pinWrap || !track || !cards.length) return;
-
-    const totalCards = cards.length;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // =====================================================================
-    // MODE HP / LAYAR SENTUH: carousel geser native (tanpa pin & scrub)
-    // =====================================================================
-    const nativeMQ = window.matchMedia("(max-width: 768px), (hover: none) and (pointer: coarse)");
-
-    function initNativeCarousel() {
-      pinWrap.classList.add("gallery-native");
-
-      const hintText = pinWrap.querySelector(".gallery-3d-hint span:last-child");
-      if (hintText) hintText.textContent = "Geser kartu untuk menjelajah";
-
-      const scroller = viewport || track;
-      let current = 0;
-      let rafId = 0;
-
-      function centerOf(i) {
-        return cards[i].offsetLeft + cards[i].offsetWidth / 2;
-      }
-
-      function update() {
-        rafId = 0;
-        const mid = scroller.scrollLeft + scroller.clientWidth / 2;
-        let best = 0;
-        let min = Infinity;
-        cards.forEach((c, i) => {
-          const d = Math.abs(centerOf(i) - mid);
-          if (d < min) { min = d; best = i; }
-        });
-        current = best;
-
-        cards.forEach((c, i) => c.classList.toggle("is-centered", i === best));
-
-        if (activeIdxEl) {
-          const s = String(best + 1).padStart(2, "0");
-          if (activeIdxEl.textContent !== s) activeIdxEl.textContent = s;
-        }
-        if (prevBtn) prevBtn.disabled = best === 0;
-        if (nextBtn) nextBtn.disabled = best === totalCards - 1;
-
-        if (progressBar) {
-          const max = scroller.scrollWidth - scroller.clientWidth;
-          const p = max > 0 ? Math.min(1, Math.max(0, scroller.scrollLeft / max)) : 0;
-          progressBar.style.width = `${(p * 100).toFixed(1)}%`;
-        }
-      }
-
-      function queueUpdate() {
-        if (!rafId) rafId = requestAnimationFrame(update);
-      }
-
-      function goTo(i) {
-        if (i < 0 || i >= totalCards) return;
-        scroller.scrollTo({
-          left: centerOf(i) - scroller.clientWidth / 2,
-          behavior: prefersReduced ? "auto" : "smooth"
-        });
-      }
-
-      scroller.addEventListener("scroll", queueUpdate, { passive: true });
-      window.addEventListener("resize", queueUpdate, { passive: true });
-      window.addEventListener("load", () => { goTo(0); queueUpdate(); });
-
-      if (prevBtn) prevBtn.addEventListener("click", () => goTo(current - 1));
-      if (nextBtn) nextBtn.addEventListener("click", () => goTo(current + 1));
-      cards.forEach((card, i) => {
-        card.addEventListener("click", () => { if (i !== current) goTo(i); });
-      });
-
-      // Jika layar berpindah mode (mis. DevTools / rotasi ke desktop), muat ulang agar mode benar
-      const onModeChange = () => location.reload();
-      if (nativeMQ.addEventListener) nativeMQ.addEventListener("change", onModeChange);
-
-      update();
-    }
-
-    if (nativeMQ.matches) {
-      initNativeCarousel();
-      return;
-    }
-
-    // ----- Zoom layar lebar: stage galeri di-zoom sendiri agar pin tetap 1x -----
-    const stageEl = document.getElementById("gallery3dStage");
-    const baseZoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1;
-    const getGZ = () => (stageEl && parseFloat(getComputedStyle(stageEl).zoom)) || 1;
-
-    function fitStageZoom() {
-      if (!stageEl) return;
-      const z = baseZoom();
-      if (z <= 1) { stageEl.style.zoom = ""; pinWrap.style.paddingTop = ""; pinWrap.style.paddingBottom = ""; return; }
-      // Ruang di bawah navbar melayang (ikut membesar bersama zoom halaman)
-      const topClear = Math.round(78 * z + 10);
-      pinWrap.style.paddingTop = `${topClear}px`;
-      pinWrap.style.paddingBottom = "30px";
-      stageEl.style.zoom = String(z);
-      const avail = window.innerHeight - topClear - 30;
-      const natural = stageEl.offsetHeight;
-      if (natural * z > avail) {
-        stageEl.style.zoom = Math.max(1, avail / natural).toFixed(3);
-      }
-    }
-    fitStageZoom();
-
-    // Hitung posisi layout agar Card 1 tepat berada di tengah layar pada awal
-    function getLayout() {
-      const card = cards[0];
-      const cardWidth = card.offsetWidth || 340;
-      const trackStyle = window.getComputedStyle(track);
-      const gap = parseFloat(trackStyle.gap || "52") || 52;
-      const cardStep = cardWidth + gap;
-      const totalDistance = (totalCards - 1) * cardStep;
-
-      // Padding kiri dan kanan agar kartu pertama dan terakhir bisa berhenti tepat di tengah viewport
-      const centerOffset = (window.innerWidth / getGZ() - cardWidth) / 2;
-      const padPx = `${Math.max(0, centerOffset)}px`;
-      if (track.style.paddingLeft !== padPx) track.style.paddingLeft = padPx;
-      if (track.style.paddingRight !== padPx) track.style.paddingRight = padPx;
-
-      return { cardWidth, cardStep, totalDistance, padLeft: Math.max(0, centerOffset) };
-    }
-
-    let layout = getLayout();
-    let currentProgress = 0; // 0 to 1
-    let scrollTriggerInstance = null;
-
-    // Hitung efek 3D Coverflow untuk setiap card mengikuti referensi Supah.it
-    function updateCardTransforms() {
-      if (prefersReduced) return;
-
-      const vWidth = window.innerWidth;
-      const stageCenter = vWidth / 2;
-      const isMobile = vWidth <= 768;
-      const isTablet = vWidth > 768 && vWidth <= 1024;
-
-      let closestIdx = 0;
-      let minDistance = Infinity;
-
-      // Posisi kartu dihitung dari layout (bukan getBoundingClientRect pada kartu yang sudah
-      // ter-transform) supaya hasilnya stabil, tidak bergetar, dan tidak memaksa reflow tiap frame.
-      const gz = getGZ();
-      const trackX = typeof gsap !== "undefined" ? Number(gsap.getProperty(track, "x")) || 0 : 0;
-      const PERSPECTIVE = 1400;
-
-      cards.forEach((card, i) => {
-        const flatCenter = (layout.padLeft + i * layout.cardStep + layout.cardWidth / 2 + trackX) * gz;
-        const flatDist = flatCenter - stageCenter;
-        const maxTZ = isMobile ? 35 : (isTablet ? 80 : 130);
-
-        // Perspektif menggeser titik tengah kartu ke arah tengah layar; hitung titik tetapnya
-        let distFromCenter = flatDist;
-        for (let k = 0; k < 4; k++) {
-          const n = Math.min(1.8, Math.abs(distFromCenter / (vWidth * 0.45))) * maxTZ;
-          distFromCenter = flatDist * (PERSPECTIVE * gz / (PERSPECTIVE * gz + n * gz));
-        }
-        const absDistPx = Math.abs(distFromCenter);
-
-        if (absDistPx < minDistance) {
-          minDistance = absDistPx;
-          closestIdx = i;
-        }
-
-        // Jarak ternormalisasi: 0 = tepat di tengah, +1 = ke kanan, -1 = ke kiri
-        const normDist = distFromCenter / (vWidth * 0.45);
-        const clampedDist = Math.max(-2.5, Math.min(2.5, normDist));
-        const absNorm = Math.abs(clampedDist);
-
-        // Parameter 3D sesuai karakteristik Supah.it Coverflow
-        const maxRotY = isMobile ? 8 : (isTablet ? 16 : 24);
-        const maxRotZ = isMobile ? 2 : (isTablet ? 3.8 : 5.5);
-        const maxTransZ = isMobile ? -35 : (isTablet ? -80 : -130);
-        const scaleDrop = isMobile ? 0.07 : (isTablet ? 0.16 : 0.22);
-
-        // Card kanan: miring ke arah tengah (negatif rotY, positif rotZ)
-        // Card kiri: miring berlawanan ke arah tengah (positif rotY, negatif rotZ)
-        const rotY = -clampedDist * maxRotY;
-        const rotZ = clampedDist * maxRotZ;
-        const transZ = -Math.min(1.8, absNorm) * Math.abs(maxTransZ);
-        const scale = Math.max(0.76, 1 - Math.min(1.4, absNorm) * scaleDrop);
-        const opacity = Math.max(0.25, 1 - Math.min(1.5, absNorm) * 0.45);
-        const zIndex = Math.round(50 - Math.min(30, absNorm * 18));
-
-        card.style.transform = `translate3d(0, 0, ${transZ.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        card.style.opacity = opacity.toFixed(2);
-        card.style.zIndex = zIndex;
-
-        // Card tengah menjadi fokus utama
-        if (absNorm < 0.28) {
-          card.classList.add("is-centered");
-        } else {
-          card.classList.remove("is-centered");
-        }
-      });
-
-      // Update angka counter (01..07)
-      if (activeIdxEl) {
-        const numStr = String(closestIdx + 1).padStart(2, "0");
-        if (activeIdxEl.textContent !== numStr) {
-          activeIdxEl.textContent = numStr;
-        }
-      }
-
-      // Update tombol nav disable state
-      if (prevBtn) prevBtn.disabled = closestIdx === 0;
-      if (nextBtn) nextBtn.disabled = closestIdx === totalCards - 1;
-    }
-
-    // Fungsi pusat untuk menggeser track ke progres tertentu (0..1)
-    function applyProgress(prog, animate = false) {
-      currentProgress = Math.max(0, Math.min(1, prog));
-      const currentX = -currentProgress * layout.totalDistance;
-
-      if (animate && typeof gsap !== "undefined") {
-        gsap.to(track, {
-          x: currentX,
-          duration: 0.5,
-          ease: "power2.out",
-          onUpdate: updateCardTransforms
-        });
-      } else {
-        if (typeof gsap !== "undefined") {
-          gsap.set(track, { x: currentX });
-        } else {
-          track.style.transform = `translate3d(${currentX}px, 0, 0)`;
-        }
-        updateCardTransforms();
-      }
-
-      if (progressBar) {
-        progressBar.style.width = `${(currentProgress * 100).toFixed(1)}%`;
-      }
-    }
-
-    // Fungsi geser ke indeks card tertentu
-    function goToCard(idx, smooth = true) {
-      if (idx < 0 || idx >= totalCards) return;
-      const targetProg = idx / (totalCards - 1);
-
-      if (scrollTriggerInstance) {
-        const targetScroll = scrollTriggerInstance.start + targetProg * (scrollTriggerInstance.end - scrollTriggerInstance.start);
-        if (window.lenis && smooth) {
-          window.lenis.scrollTo(targetScroll, { duration: 1.0 });
-        } else {
-          window.scrollTo({
-            top: targetScroll,
-            behavior: smooth ? "smooth" : "auto"
-          });
-        }
-      } else {
-        applyProgress(targetProg, smooth);
-      }
-    }
-
-    // Pembungkus scroll: tinggi = 1 layar + jarak scroll. Pin dilakukan CSS (position: sticky).
-    const scrollWrap = document.getElementById("gallery3dScroll");
-    function sizeScrollWrap() {
-      if (!scrollWrap) return;
-      const distance = Math.max(window.innerHeight * 2.5, 1800);
-      scrollWrap.style.height = `${Math.round(window.innerHeight + distance)}px`;
-    }
-
-    // 1. Inisialisasi GSAP ScrollTrigger jika tersedia
-    if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
-      gsap.registerPlugin(ScrollTrigger);
-
-      sizeScrollWrap();
-
-      scrollTriggerInstance = ScrollTrigger.create({
-        trigger: scrollWrap || pinWrap,
-        start: "top top",
-        end: "bottom bottom",
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          applyProgress(self.progress);
-        }
-      });
-    }
-
-    // 2. Gesture Drag & Touch Swipe (berfungsi di Desktop mouse & HP touchscreen)
-    let isDown = false;
-    let startX = 0;
-    let startProg = 0;
-    let hasDragged = false;
-    const dragTarget = viewport || track;
-
-    dragTarget.addEventListener("pointerdown", (e) => {
-      isDown = true;
-      hasDragged = false;
-      startX = e.clientX;
-      startProg = currentProgress;
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!isDown) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) {
-        hasDragged = true;
-        const progChange = -dx / (layout.totalDistance * getGZ());
-        const newProg = Math.max(0, Math.min(1, startProg + progChange));
-
-        if (scrollTriggerInstance) {
-          const targetScroll = scrollTriggerInstance.start + newProg * (scrollTriggerInstance.end - scrollTriggerInstance.start);
-          window.scrollTo(0, targetScroll);
-        } else {
-          applyProgress(newProg);
-        }
-      }
-    });
-
-    window.addEventListener("pointerup", () => {
-      if (!isDown) return;
-      isDown = false;
-      setTimeout(() => {
-        hasDragged = false;
-      }, 50);
-    });
-
-    // 3. Tombol Panah Prev / Next
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () => {
-        const curIdx = Math.round(currentProgress * (totalCards - 1));
-        goToCard(Math.max(0, curIdx - 1), true);
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        const curIdx = Math.round(currentProgress * (totalCards - 1));
-        goToCard(Math.min(totalCards - 1, curIdx + 1), true);
-      });
-    }
-
-    // 4. Klik langsung pada card mana saja
-    cards.forEach((card, idx) => {
-      card.addEventListener("click", () => {
-        if (hasDragged) return;
-        goToCard(idx, true);
-      });
-    });
-
-    // 5. Handle Resize Window
-    window.addEventListener("resize", () => {
-      fitStageZoom();
-      layout = getLayout();
-      sizeScrollWrap();
-      if (scrollTriggerInstance) {
-        ScrollTrigger.refresh();
-      }
-      applyProgress(currentProgress);
-    });
-
-    // Render perdana
-    layout = getLayout();
-    applyProgress(0);
-
-    // Refresh ScrollTrigger setelah layout dan media selesai stabil
-    function relayoutGallery() {
-      fitStageZoom();
-      layout = getLayout();
-      applyProgress(currentProgress);
-    }
-    window.addEventListener("load", relayoutGallery);
-    if (typeof ScrollTrigger !== "undefined") {
-      setTimeout(() => {
-        relayoutGallery();
-        ScrollTrigger.refresh();
-      }, 350);
-    }
-  })();
-
-  // =========================================================================
   // 9. TAHUN COPYRIGHT
   // =========================================================================
   const yearEl = document.getElementById("year");
@@ -1392,11 +1006,6 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
     });
   }
 
-  // A5. Bila browser mengambil alih gesture (mis. scroll vertikal), reset state drag galeri
-  window.addEventListener("pointercancel", function () {
-    window.dispatchEvent(new Event("pointerup"));
-  });
-
   // B15. Menu mobile: tutup dengan Escape atau tap di luar menu
   var toggle = document.getElementById("menuToggle");
   var nav = document.getElementById("mainNav");
@@ -1922,3 +1531,89 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
     }
   });
 })();
+// =========================================================================
+  // 4. FORMULIR KONSULTASI + TURNSTILE CAPTCHA + RATE LIMIT (LOCALSTORAGE)
+  // =========================================================================
+  const partnerForm = document.getElementById("partnerInquiryForm");
+
+  if (partnerForm) {
+    const RATE_LIMIT_KEY = "acfa_wa_form_submissions";
+    const MAX_ATTEMPTS = 3;
+    const WINDOW_MS = 5 * 60 * 1000; // 5 menit
+
+    partnerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("formName").value.trim();
+      const city = document.getElementById("formCity").value.trim();
+      const captchaError = document.getElementById("captchaError");
+
+      const showError = (msg) => {
+        if (captchaError) {
+          captchaError.textContent = msg;
+          captchaError.style.display = "block";
+        }
+      };
+
+      const hideError = () => {
+        if (captchaError) {
+          captchaError.style.display = "none";
+        }
+      };
+
+      // 1. Cek Rate Limit di browser
+      const now = Date.now();
+      let timestamps = [];
+      try {
+        timestamps = JSON.parse(localStorage.getItem(RATE_LIMIT_KEY) || "[]");
+        if (!Array.isArray(timestamps)) timestamps = [];
+      } catch (_) {
+        timestamps = [];
+      }
+
+      timestamps = timestamps.filter((ts) => typeof ts === "number" && now - ts < WINDOW_MS);
+
+      if (timestamps.length >= MAX_ATTEMPTS) {
+        const waitSeconds = Math.max(1, Math.ceil((WINDOW_MS - (now - timestamps[0])) / 1000));
+        showError(`Terlalu banyak pengiriman. Silakan tunggu ${waitSeconds} detik lagi sebelum mengirim ulang.`);
+        return;
+      }
+
+      // 2. Cek token Cloudflare Turnstile
+      const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value;
+      if (!turnstileToken) {
+        showError("Silakan selesaikan verifikasi keamanan terlebih dahulu.");
+        return;
+      }
+
+      hideError();
+
+      // Catat waktu pengiriman valid
+      timestamps.push(now);
+      try {
+        localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify(timestamps));
+      } catch (_) {
+        // Abaikan jika storage penuh atau diblokir browser
+      }
+
+      // 3. Susun pesan WhatsApp
+      let details = `• Nama: ${name}\n• Kota: ${city}`;
+      if (selectedPackage) {
+        details += `\n• Minat Paket: ${selectedPackage}`;
+      }
+
+      const message =
+        `Halo Tim Kemitraan acfatreatment,\n\n` +
+        `Saya tertarik untuk konsultasi peluang kemitraan:\n` +
+        `${details}\n\n` +
+        `Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
+
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+      if (window.turnstile && typeof window.turnstile.reset === "function") {
+        window.turnstile.reset();
+      }
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+  }
