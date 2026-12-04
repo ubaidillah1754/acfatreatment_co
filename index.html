@@ -8,6 +8,19 @@
   <meta name="description"
     content="Peluang Kemitraan Bisnis Treatment acfatreatment — Sepatu, Helm, Koper, dan Stroller. Paket usaha lengkap dengan pelatihan sampai siap operasi.">
   <title>acfatreatment — Peluang Kemitraan Bisnis Treatment</title>
+  <!-- SEO Dasar -->
+  <meta name="description"
+    content="Deskripsi singkat dan menarik tentang isi landing page maksimal 150-160 karakter." />
+  <meta name="keywords" content="francise, sepatu, kemitraan, cuci sepatu, treatment sepatu" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://acfatreatmentco.vercel.app/" />
+
+  <!-- Open Graph (Tampilan saat dishare ke WA/IG/LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nama Brand - Tagline Singkat" />
+  <meta property="og:description" content="Deskripsi singkat yang muncul saat link dibagikan." />
+  <meta property="og:url" content="https://acfatreatmentco.vercel.app/" />
+  <meta property="og:image" content="https://acfatreatmentco.vercel.app/public/LOGO-ACFA.png" />
 
   <!-- Google Font: Plus Jakarta Sans & Poppins (Display Bold/Black) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,13 +36,20 @@
   <link rel="icon" type="image/png" href="asset/LOGO ACFA.PNG">
 
   <link rel="stylesheet" href="style.css?v=50.0">
-  <noscript><style>.site-preloader { display: none !important; }</style></noscript>
+  <noscript>
+    <style>
+      .site-preloader {
+        display: none !important;
+      }
+    </style>
+  </noscript>
 </head>
 
 <body>
   <!-- ==================== PRELOADER ==================== -->
   <div class="site-preloader" id="sitePreloader" role="status" aria-label="Memuat halaman ACFA Treatment">
-    <img src="asset/logo-original.png" alt="Logo ACFA Treatment" class="site-preloader-logo" width="320" height="320" loading="eager" fetchpriority="high" decoding="sync">
+    <img src="asset/logo-original.png" alt="Logo ACFA Treatment" class="site-preloader-logo" width="320" height="320"
+      loading="eager" fetchpriority="high" decoding="sync">
   </div>
   <script>
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -1246,53 +1266,53 @@
     </section>
 
     <!-- ==================== 5. FORMULIR PENDAFTARAN & KONSULTASI WHATSAPP ==================== -->
-   <section class="contact-section" id="daftar">
-  <div class="section-wrap contact-inner">
-    <div class="reveal-item">
-      <p class="eyebrow">Langkah mudah bergabung</p>
-      <h2>Konsultasi Kemitraan<br><em>Langsung via WhatsApp.</em></h2>
-      <p class="contact-subdesc">Cukup masukkan nama dan kota Anda, lalu langsung terhubung ke WhatsApp tim
-        kemitraan kami untuk konsultasi gratis &amp; info lengkap.</p>
-    </div>
-
-    <div class="consultation-box reveal-item">
-      <form class="consultation-form" id="partnerInquiryForm">
-        <div class="form-title">
-          <h3>Konsultasi Kemitraan</h3>
-          <p>Masukkan nama &amp; kota Anda untuk langsung tersambung ke WhatsApp kami.</p>
+    <section class="contact-section" id="daftar">
+      <div class="section-wrap contact-inner">
+        <div class="reveal-item">
+          <p class="eyebrow">Langkah mudah bergabung</p>
+          <h2>Konsultasi Kemitraan<br><em>Langsung via WhatsApp.</em></h2>
+          <p class="contact-subdesc">Cukup masukkan nama dan kota Anda, lalu langsung terhubung ke WhatsApp tim
+            kemitraan kami untuk konsultasi gratis &amp; info lengkap.</p>
         </div>
 
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="formName">Nama *</label>
-            <input type="text" id="formName" name="name" placeholder="Contoh: Budi Pratama" required>
-          </div>
+        <div class="consultation-box reveal-item">
+          <form class="consultation-form" id="partnerInquiryForm">
+            <div class="form-title">
+              <h3>Konsultasi Kemitraan</h3>
+              <p>Masukkan nama &amp; kota Anda untuk langsung tersambung ke WhatsApp kami.</p>
+            </div>
 
-          <div class="form-group">
-            <label for="formCity">Kota / Domisili *</label>
-            <input type="text" id="formCity" name="city" placeholder="Contoh: Surabaya" required>
-          </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="formName">Nama *</label>
+                <input type="text" id="formName" name="name" placeholder="Contoh: Budi Pratama" required>
+              </div>
+
+              <div class="form-group">
+                <label for="formCity">Kota / Domisili *</label>
+                <input type="text" id="formCity" name="city" placeholder="Contoh: Surabaya" required>
+              </div>
+            </div>
+
+            <!-- Widget CAPTCHA Cloudflare Turnstile -->
+            <div class="form-group" style="margin-top: 14px;">
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGduKETr4z2fCIR_" data-theme="light"></div>
+              <small id="captchaError" style="color: #dc2626; display: none; margin-top: 6px;">
+                Silakan centang verifikasi keamanan terlebih dahulu.
+              </small>
+            </div>
+
+            <div class="form-action-row">
+              <button type="submit" class="btn btn-primary contact-submit-btn">
+                Kirim &amp; Chat WhatsApp <span>↗</span>
+              </button>
+            </div>
+          </form>
         </div>
 
-        <!-- Widget CAPTCHA Cloudflare Turnstile -->
-        <div class="form-group" style="margin-top: 14px;">
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGduKETr4z2fCIR_" data-theme="light"></div>
-          <small id="captchaError" style="color: #dc2626; display: none; margin-top: 6px;">
-            Silakan centang verifikasi keamanan terlebih dahulu.
-          </small>
-        </div>
-
-        <div class="form-action-row">
-          <button type="submit" class="btn btn-primary contact-submit-btn">
-            Kirim &amp; Chat WhatsApp <span>↗</span>
-          </button>
-        </div>
-      </form>
-    </div>
-
-    <div class="contact-note">KONSULTASI GRATIS · TANPA KOMITMEN AWAL · RESPON CEPAT</div>
-  </div>
-</section>
+        <div class="contact-note">KONSULTASI GRATIS · TANPA KOMITMEN AWAL · RESPON CEPAT</div>
+      </div>
+    </section>
 
     <!-- ==================== EKOSISTEM MODAL DETAIL ==================== -->
     <div class="ekosistem-modal" id="ekosistemModal" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1"
@@ -1590,53 +1610,28 @@
 
   <!-- ==================== SMOOTH CURSOR (VANILLA HTML/CSS/JS) ==================== -->
   <div class="smooth-cursor" id="smoothCursor" aria-hidden="true">
-    <svg class="smooth-cursor-svg" xmlns="http://www.w3.org/2000/svg" width="25" height="27" viewBox="0 0 50 54" fill="none">
+    <svg class="smooth-cursor-svg" xmlns="http://www.w3.org/2000/svg" width="25" height="27" viewBox="0 0 50 54"
+      fill="none">
       <g filter="url(#filter0_d_smooth_cursor)">
         <path
           d="M42.6817 41.1495L27.5103 6.79925C26.7269 5.02557 24.2082 5.02558 23.3927 6.79925L7.59814 41.1495C6.75833 42.9759 8.52712 44.8902 10.4125 44.1954L24.3757 39.0496C24.8829 38.8627 25.4385 38.8627 25.9422 39.0496L39.8121 44.1954C41.6849 44.8902 43.4884 42.9759 42.6817 41.1495Z"
-          fill="black"
-        />
+          fill="black" />
         <path
           d="M43.7146 40.6933L28.5431 6.34306C27.3556 3.65428 23.5772 3.69516 22.3668 6.32755L6.57226 40.6778C5.3134 43.4156 7.97238 46.298 10.803 45.2549L24.7662 40.109C25.0221 40.0147 25.2999 40.0156 25.5494 40.1082L39.4193 45.254C42.2261 46.2953 44.9254 43.4347 43.7146 40.6933Z"
-          stroke="white"
-          stroke-width="2.25825"
-        />
+          stroke="white" stroke-width="2.25825" />
       </g>
       <defs>
-        <filter
-          id="filter0_d_smooth_cursor"
-          x="0.602397"
-          y="0.952444"
-          width="49.0584"
-          height="52.428"
-          filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB"
-        >
+        <filter id="filter0_d_smooth_cursor" x="0.602397" y="0.952444" width="49.0584" height="52.428"
+          filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
           <feFlood flood-opacity="0" result="BackgroundImageFix" />
-          <feColorMatrix
-            in="SourceAlpha"
-            type="matrix"
-            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-            result="hardAlpha"
-          />
+          <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+            result="hardAlpha" />
           <feOffset dy="2.25825" />
           <feGaussianBlur stdDeviation="2.25825" />
           <feComposite in2="hardAlpha" operator="out" />
-          <feColorMatrix
-            type="matrix"
-            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0"
-          />
-          <feBlend
-            mode="normal"
-            in2="BackgroundImageFix"
-            result="effect1_dropShadow_smooth_cursor"
-          />
-          <feBlend
-            mode="normal"
-            in="SourceGraphic"
-            in2="effect1_dropShadow_smooth_cursor"
-            result="shape"
-          />
+          <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0" />
+          <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_smooth_cursor" />
+          <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_smooth_cursor" result="shape" />
         </filter>
       </defs>
     </svg>
