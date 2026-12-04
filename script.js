@@ -1734,3 +1734,455 @@ Mohon informasi lebih lanjut dan arahan selanjutnya. Terima kasih!`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
     });
   }
+
+// =========================================================================
+// INFINITE HORIZONTAL MARQUEE (VANILLA JS DUPLICATE CONTENT CONTROLLER)
+// =========================================================================
+(function () {
+  function initBrandMarquee() {
+    var track = document.getElementById("brandMarqueeTrack");
+    if (!track) return;
+
+    var baseGroup = track.querySelector("[data-marquee-group]");
+    var viewport = track.parentElement;
+    if (!baseGroup || !viewport) return;
+
+    var reducedMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var SPEED_PX_PER_SEC = 90;
+
+    function buildMarquee() {
+      // Hapus kloningan lama sebelum menghitung ulang
+      var oldClones = track.querySelectorAll("[data-marquee-clone]");
+      for (var i = 0; i < oldClones.length; i++) {
+        track.removeChild(oldClones[i]);
+      }
+
+      if (reducedMotionMQ.matches) {
+        track.style.removeProperty("--marquee-shift");
+        track.style.removeProperty("--marquee-duration");
+        return;
+      }
+
+      var groupWidth = baseGroup.getBoundingClientRect().width;
+      var viewportWidth = viewport.getBoundingClientRect().width;
+      if (groupWidth <= 0 || viewportWidth <= 0) return;
+
+      // Gandakan konten hingga cukup menutup viewport + 1 siklus penuh tanpa celah kosong
+      var minTotalWidth = viewportWidth + groupWidth;
+      var totalGroups = 1;
+      while (totalGroups < 2 || totalGroups * groupWidth < minTotalWidth) {
+        var clone = baseGroup.cloneNode(true);
+        clone.removeAttribute("data-marquee-group");
+        clone.setAttribute("data-marquee-clone", "true");
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+        totalGroups++;
+      }
+
+      var durationSec = Math.max(12, groupWidth / SPEED_PX_PER_SEC);
+      track.style.setProperty("--marquee-shift", "-" + groupWidth.toFixed(2) + "px");
+      track.style.setProperty("--marquee-duration", durationSec.toFixed(2) + "s");
+    }
+
+    buildMarquee();
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(buildMarquee);
+    }
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(buildMarquee, 150);
+    }, { passive: true });
+
+    if (reducedMotionMQ.addEventListener) {
+      reducedMotionMQ.addEventListener("change", buildMarquee);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBrandMarquee);
+  } else {
+    initBrandMarquee();
+  }
+})();
+
+// =========================================================================
+// SMOOTH CURSOR (VANILLA JS SPRING PHYSICS + ROTATION CONTROLLER)
+// =========================================================================
+(function () {
+  function createSpring(initialValue, config) {
+    return {
+      value: initialValue,
+      target: initialValue,
+      velocity: 0,
+      damping: config.damping,
+      stiffness: config.stiffness,
+      mass: config.mass || 1,
+      restDelta: config.restDelta || 0.001,
+    };
+  }
+
+  function stepSpring(spring, dtSec) {
+    // Sub-step integration keeps stiff springs stable across frame rates
+    var maxStep = 0.008;
+    var remaining = dtSec;
+
+    while (remaining > 0) {
+      var step = remaining > maxStep ? maxStep : remaining;
+      var force = spring.stiffness * (spring.target - spring.value);
+      var dampingForce = spring.damping * spring.velocity;
+      var acceleration = (force - dampingForce) / spring.mass;
+
+      spring.velocity += acceleration * step;
+      spring.value += spring.velocity * step;
+      remaining -= step;
+    }
+
+    var settled =
+      Math.abs(spring.target - spring.value) < spring.restDelta &&
+      Math.abs(spring.velocity) < spring.restDelta;
+
+    if (settled) {
+      spring.value = spring.target;
+      spring.velocity = 0;
+      return false;
+    }
+    return true;
+  }
+
+  function initSmoothCursor() {
+    var cursorEl = document.getElementById("smoothCursor");
+    if (!cursorEl || !window.matchMedia) return;
+
+    var finePointerMQ = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var reducedMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    var baseSpring = { damping: 45, stiffness: 550, mass: 1, restDelta: 0.001 };
+    var cursorX = createSpring(0, baseSpring);
+    var cursorY = createSpring(0, baseSpring);
+    var rotation = createSpring(0, { damping: 60, stiffness: 300, mass: 1, restDelta: 0.001 });
+    var scale = createSpring(0, { damping: 35, stiffness: 500, mass: 1, restDelta: 0.001 });
+
+    var isEnabled = false;
+    var hasEntered = false;
+    var isSuspended = false;
+    var coordScale = 1;
+    var rafId = 0;
+    var scaleResetTimer = null;
+    var lastFrameTime = 0;
+    var lastMousePos = { x: 0, y: 0 };
+    var lastMoveTime = Date.now();
+    var previousAngle = 0;
+    var accumulatedRotation = 0;
+    var mouseMoveThrottleRaf = 0;
+    var latestMouseEvent = null;
+
+    var SUSPEND_SELECTOR =
+      "input, textarea, select, [contenteditable='true'], .cf-turnstile, iframe";
+
+    function measureCoordScale() {
+      var prevTransform = cursorEl.style.transform;
+      cursorEl.style.transform = "translate3d(100px, 100px, 0)";
+      var rect = cursorEl.getBoundingClientRect();
+      cursorEl.style.transform = prevTransform;
+      if (rect && rect.left > 20) {
+        coordScale = rect.left / 100;
+      } else {
+        coordScale = 1;
+      }
+    }
+
+    function render() {
+      var x = cursorX.value / coordScale;
+      var y = cursorY.value / coordScale;
+      // Put translate(-12.7px, -2.8px) last so the arrow tip stays pinned at (x, y) even when rotating/scaling
+      cursorEl.style.transform =
+        "translate3d(" +
+        x.toFixed(2) +
+        "px, " +
+        y.toFixed(2) +
+        "px, 0) rotate(" +
+        rotation.value.toFixed(2) +
+        "deg) scale(" +
+        scale.value.toFixed(4) +
+        ") translate(-12.7px, -2.8px)";
+    }
+
+    function tick(now) {
+      if (!lastFrameTime) lastFrameTime = now;
+      var dtSec = Math.min((now - lastFrameTime) / 1000, 0.032);
+      lastFrameTime = now;
+
+      var movingX = stepSpring(cursorX, dtSec);
+      var movingY = stepSpring(cursorY, dtSec);
+      var movingRot = stepSpring(rotation, dtSec);
+      var movingScale = stepSpring(scale, dtSec);
+
+      render();
+
+      if (movingX || movingY || movingRot || movingScale) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+        lastFrameTime = 0;
+      }
+    }
+
+    function startLoop() {
+      if (!rafId) {
+        lastFrameTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function hideCursor() {
+      hasEntered = false;
+      cursorEl.classList.remove("is-visible");
+      if (isSuspended) {
+        isSuspended = false;
+        document.body.classList.remove("smooth-cursor-suspended");
+      }
+    }
+
+    function updateSuspendState(target) {
+      var shouldSuspend =
+        Boolean(target && typeof target.closest === "function" && target.closest(SUSPEND_SELECTOR));
+      if (shouldSuspend !== isSuspended) {
+        isSuspended = shouldSuspend;
+        document.body.classList.toggle("smooth-cursor-suspended", shouldSuspend);
+      }
+    }
+
+    function processMouseMove(e) {
+      var currentPos = { x: e.clientX, y: e.clientY };
+      updateSuspendState(e.target);
+
+      if (!hasEntered) {
+        hasEntered = true;
+        measureCoordScale();
+        cursorX.value = currentPos.x;
+        cursorX.target = currentPos.x;
+        cursorX.velocity = 0;
+        cursorY.value = currentPos.y;
+        cursorY.target = currentPos.y;
+        cursorY.velocity = 0;
+        scale.value = 0;
+        scale.target = 1;
+        scale.velocity = 0;
+        lastMousePos = currentPos;
+        lastMoveTime = Date.now();
+        render();
+        cursorEl.classList.add("is-visible");
+        startLoop();
+        return;
+      }
+
+      var now = Date.now();
+      var deltaTime = now - lastMoveTime;
+      var vx = 0;
+      var vy = 0;
+
+      if (deltaTime > 0) {
+        vx = (currentPos.x - lastMousePos.x) / deltaTime;
+        vy = (currentPos.y - lastMousePos.y) / deltaTime;
+      }
+
+      lastMoveTime = now;
+      lastMousePos = currentPos;
+
+      cursorX.target = currentPos.x;
+      cursorY.target = currentPos.y;
+
+      var speed = Math.sqrt(vx * vx + vy * vy);
+      if (speed > 0.1) {
+        var currentAngle = Math.atan2(vy, vx) * (180 / Math.PI) + 90;
+        var angleDiff = currentAngle - previousAngle;
+        if (angleDiff > 180) angleDiff -= 360;
+        if (angleDiff < -180) angleDiff += 360;
+
+        accumulatedRotation += angleDiff;
+        rotation.target = accumulatedRotation;
+        previousAngle = currentAngle;
+
+        scale.target = 0.95;
+        if (scaleResetTimer) clearTimeout(scaleResetTimer);
+        scaleResetTimer = setTimeout(function () {
+          scale.target = 1;
+          startLoop();
+        }, 150);
+      }
+
+      startLoop();
+    }
+
+    function onMouseMove(e) {
+      latestMouseEvent = e;
+      if (mouseMoveThrottleRaf) return;
+      mouseMoveThrottleRaf = requestAnimationFrame(function () {
+        mouseMoveThrottleRaf = 0;
+        if (isEnabled && latestMouseEvent) {
+          processMouseMove(latestMouseEvent);
+        }
+      });
+    }
+
+    function onMouseDown(e) {
+      if (!isEnabled) return;
+      updateSuspendState(e.target);
+      cursorX.value = e.clientX;
+      cursorX.target = e.clientX;
+      cursorX.velocity = 0;
+      cursorY.value = e.clientY;
+      cursorY.target = e.clientY;
+      cursorY.velocity = 0;
+      scale.target = 0.85;
+      render();
+      startLoop();
+    }
+
+    function onMouseUp() {
+      if (!isEnabled) return;
+      scale.target = 1;
+      startLoop();
+    }
+
+    function onMouseOver(e) {
+      if (isEnabled) updateSuspendState(e.target);
+    }
+
+    function onResize() {
+      if (isEnabled) measureCoordScale();
+    }
+
+    function enable() {
+      if (isEnabled) return;
+      isEnabled = true;
+      document.body.classList.add("has-smooth-cursor");
+      measureCoordScale();
+      window.addEventListener("mousemove", onMouseMove, { passive: true });
+      window.addEventListener("mousedown", onMouseDown, { passive: true });
+      window.addEventListener("mouseup", onMouseUp, { passive: true });
+      window.addEventListener("resize", onResize, { passive: true });
+      document.addEventListener("mouseover", onMouseOver, { passive: true });
+      document.addEventListener("mouseleave", hideCursor);
+      window.addEventListener("blur", hideCursor);
+    }
+
+    function disable() {
+      if (!isEnabled) return;
+      isEnabled = false;
+      hideCursor();
+      document.body.classList.remove("has-smooth-cursor");
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("mouseup", onMouseUp);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("mouseover", onMouseOver);
+      document.removeEventListener("mouseleave", hideCursor);
+      window.removeEventListener("blur", hideCursor);
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (mouseMoveThrottleRaf) {
+        cancelAnimationFrame(mouseMoveThrottleRaf);
+        mouseMoveThrottleRaf = 0;
+      }
+      if (scaleResetTimer) {
+        clearTimeout(scaleResetTimer);
+        scaleResetTimer = null;
+      }
+      latestMouseEvent = null;
+    }
+
+    function syncAvailability() {
+      if (finePointerMQ.matches && !reducedMotionMQ.matches) {
+        enable();
+      } else {
+        disable();
+      }
+    }
+
+    syncAvailability();
+
+    if (finePointerMQ.addEventListener) {
+      finePointerMQ.addEventListener("change", syncAvailability);
+    }
+    if (reducedMotionMQ.addEventListener) {
+      reducedMotionMQ.addEventListener("change", syncAvailability);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSmoothCursor);
+  } else {
+    initSmoothCursor();
+  }
+})();
+
+// =========================================================================
+// SITE PRELOADER (VANILLA JS FADE-OUT & SMOOTH HERO ENTRANCE)
+// =========================================================================
+(function () {
+  function initSitePreloader() {
+    var preloader = document.getElementById("sitePreloader");
+    if (!preloader) {
+      document.body.classList.remove("is-preloading");
+      return;
+    }
+
+    var reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      preloader.classList.add("is-done");
+      preloader.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("is-preloading");
+      return;
+    }
+
+    var startTime = Date.now();
+    var MIN_DISPLAY_MS = 750;
+    var MAX_WAIT_MS = 2800;
+    var hasFinished = false;
+    var fallbackTimer = null;
+
+    function finishPreloader() {
+      if (hasFinished) return;
+      hasFinished = true;
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+
+      preloader.classList.add("is-fading-out");
+
+      setTimeout(function () {
+        document.body.classList.remove("is-preloading");
+      }, 220);
+
+      setTimeout(function () {
+        preloader.classList.add("is-done");
+        preloader.setAttribute("aria-hidden", "true");
+      }, 720);
+    }
+
+    function scheduleFinish() {
+      var elapsed = Date.now() - startTime;
+      var remaining = Math.max(0, MIN_DISPLAY_MS - elapsed);
+      setTimeout(finishPreloader, remaining);
+    }
+
+    fallbackTimer = setTimeout(finishPreloader, MAX_WAIT_MS);
+
+    if (document.readyState === "complete") {
+      scheduleFinish();
+    } else {
+      window.addEventListener("load", scheduleFinish, { once: true });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSitePreloader);
+  } else {
+    initSitePreloader();
+  }
+})();

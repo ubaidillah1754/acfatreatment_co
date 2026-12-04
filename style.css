@@ -4726,7 +4726,7 @@ h2 strong {
 .package-badge,
 .branch-badge,
 .announcement-badge,
-.video-top small{
+.video-top small {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0;
@@ -4855,7 +4855,7 @@ h2 strong {
 
 /* glows, pulses, hover lifts */
 .pulse,
-.announcement-pulse{
+.announcement-pulse {
   display: none;
 }
 
@@ -4876,7 +4876,7 @@ h2 strong {
 .product-service-card:hover,
 .ekosistem-nav-btn:hover:not(:disabled),
 .play-button:hover,
-.ekosistem-modal-close:hover{
+.ekosistem-modal-close:hover {
   transform: none;
 }
 
@@ -4926,7 +4926,7 @@ th,
 .hemat-pill,
 .unit-econ-item strong,
 .bep-cost-card b,
-.bep-table{
+.bep-table {
   font-variant-numeric: tabular-nums;
 }
 
@@ -4996,7 +4996,7 @@ th,
   background: var(--bg-deep);
   /* <-- 2. TAMBAHKAN INI JIKA MAU MENGECILKAN UKURAN GAMBARNYA SAJA: */
   width: 100%;
-  max-width: 500px;
+  max-width: 380px;
   /* makin kecil angkanya, makin kecil gambarnya */
   justify-self: end;
   /* posisi: end (kanan), center (tengah), start (kiri) */
@@ -5782,4 +5782,261 @@ th,
 .reveal-item.wpu-host.is-visible {
   transform: none;
   filter: none;
+}
+
+/* ==========================================================================
+   INFINITE HORIZONTAL MARQUEE (SCROLLING TEXT TICKER KEUNGGULAN BISNIS)
+   ========================================================================== */
+.brand-marquee-section {
+  width: 100%;
+  background: linear-gradient(180deg, #003C9E 0%, #002D78 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 20px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.brand-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.brand-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: brandMarqueeLoop var(--marquee-duration, 36s) linear infinite;
+}
+
+.brand-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-marquee-item {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(18px, 2.2vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  white-space: nowrap;
+  padding: 0 24px;
+}
+
+.brand-marquee-sep {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(11px, 1.1vw, 15px);
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+@keyframes brandMarqueeLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(var(--marquee-shift, -50%), 0, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-marquee-section {
+    padding: 15px 0;
+  }
+
+  .brand-marquee-item {
+    font-size: 16px;
+    padding: 0 15px;
+  }
+
+  .brand-marquee-sep {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .brand-marquee-group[data-marquee-clone] {
+    display: none;
+  }
+
+  .brand-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 10px;
+    max-width: 1180px;
+    padding: 0 16px;
+  }
+
+  .brand-marquee-item {
+    white-space: normal;
+    text-align: center;
+    font-size: clamp(14px, 1.8vw, 20px);
+    padding: 0 12px;
+  }
+}
+
+/* ==========================================================================
+   SMOOTH CURSOR (VANILLA CSS + SPRING PHYSICS JS)
+   ========================================================================== */
+.smooth-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 25px;
+  height: 27px;
+  transform-origin: 0 0;
+  z-index: 99999;
+  zoom: calc(1 / var(--z, 1));
+  pointer-events: none !important;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.16s ease;
+}
+
+.smooth-cursor * {
+  pointer-events: none !important;
+}
+
+.smooth-cursor.is-visible {
+  opacity: 1;
+}
+
+.smooth-cursor-svg {
+  display: block;
+  width: 25px;
+  height: 27px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-smooth-cursor:not(.smooth-cursor-suspended),
+  body.has-smooth-cursor:not(.smooth-cursor-suspended) * {
+    cursor: none !important;
+  }
+
+  body.has-smooth-cursor.smooth-cursor-suspended .smooth-cursor {
+    opacity: 0;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .smooth-cursor {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   SITE PRELOADER (WHITE BACKDROP + ACFA LOGO FADE IN / OUT + HERO REVEAL)
+   ========================================================================== */
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  zoom: calc(1 / var(--z, 1));
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.52s cubic-bezier(0.4, 0, 0.2, 1) 0.14s,
+    visibility 0.52s cubic-bezier(0.4, 0, 0.2, 1) 0.14s;
+}
+
+.site-preloader-logo {
+  display: block;
+  width: clamp(136px, 22vw, 210px);
+  max-width: 60vw;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  transform: scale(0.95);
+  animation: preloaderLogoFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.site-preloader.is-fading-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.site-preloader.is-fading-out .site-preloader-logo {
+  animation: preloaderLogoFadeOut 0.38s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.site-preloader.is-done {
+  display: none;
+}
+
+@keyframes preloaderLogoFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes preloaderLogoFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+
+.hero {
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-preloading .hero {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@media (max-width: 768px) {
+  .site-preloader-logo {
+    width: clamp(124px, 38vw, 176px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader {
+    display: none !important;
+  }
+
+  .hero {
+    transition: none !important;
+  }
+
+  body.is-preloading .hero {
+    opacity: 1;
+    transform: none;
+  }
 }
