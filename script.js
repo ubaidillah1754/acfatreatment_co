@@ -23,10 +23,13 @@ document.addEventListener("DOMContentLoaded", () => {
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
+      syncTouch: true, // Mengaktifkan efek smooth & inertia scroll di layar sentuh (mobile)
+      syncTouchLerp: 0.085, // Kelembutan lerping sentuhan mobile
+      touchInertiaExponent: 1.75, // Panjang momentum setelah jari dilepas
       wheelMultiplier: 0.85, // Memperlambat wheel agar tidak melompat cepat dan terasa berbobot
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.35,
       infinite: false,
-      prevent: (node) => Boolean(node && node.closest && node.closest("[data-lenis-prevent], .ekosistem-modal"))
+      prevent: (node) => Boolean(node && node.closest && node.closest("[data-lenis-prevent], .ekosistem-modal, .cf-turnstile"))
     });
 
     window.lenis = lenisInstance;
