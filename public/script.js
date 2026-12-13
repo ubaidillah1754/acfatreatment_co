@@ -11,45 +11,89 @@ document.addEventListener("DOMContentLoaded", () => {
   // 0. LENIS SMOOTH SCROLL CONTROLLER (MOMENTUM & INERTIA SCROLL SEPERTI WEALTHCLUB.ID)
   // =========================================================================
   let lenisInstance = null;
+  let lenisRafId = 0;
+  let lenisGsapTick = null;
+
+  function destroyLenis() {
+    if (lenisRafId) {
+      cancelAnimationFrame(lenisRafId);
+      lenisRafId = 0;
+    }
+    if (lenisGsapTick && typeof gsap !== "undefined") {
+      gsap.ticker.remove(lenisGsapTick);
+      lenisGsapTick = null;
+    }
+    if (lenisInstance) {
+      if (typeof lenisInstance.destroy === "function") {
+        lenisInstance.destroy();
+      }
+      lenisInstance = null;
+    }
+    if (window.lenis) {
+      window.lenis = null;
+    }
+  }
+
   function initLenis() {
     if (typeof Lenis === "undefined") return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    const reducedMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileOrTouchMQ = window.matchMedia("(hover: none), (pointer: coarse), (max-width: 1024px)");
 
-    lenisInstance = new Lenis({
-      duration: 1.5, // 1.5s easing: menghasilkan scroll yang tenang, elegan, dan halus
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Easing eksponensial
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      syncTouch: true, // Mengaktifkan efek smooth & inertia scroll di layar sentuh (mobile)
-      syncTouchLerp: 0.085, // Kelembutan lerping sentuhan mobile
-      touchInertiaExponent: 1.75, // Panjang momentum setelah jari dilepas
-      wheelMultiplier: 0.85, // Memperlambat wheel agar tidak melompat cepat dan terasa berbobot
-      touchMultiplier: 1.35,
-      infinite: false,
-      prevent: (node) => Boolean(node && node.closest && node.closest("[data-lenis-prevent], .ekosistem-modal, .cf-turnstile"))
-    });
+    function startLenis() {
+      if (lenisInstance) return;
 
-    window.lenis = lenisInstance;
+      lenisInstance = new Lenis({
+        duration: 1.5, // 1.5s easing: menghasilkan scroll yang tenang, elegan, dan halus
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Easing eksponensial
+        orientation: "vertical",
+        gestureOrientation: "vertical",
+        smoothWheel: true,
+        syncTouch: false, // Gunakan native scroll bawaan HP/tablet agar ringan tanpa nge-frame
+        wheelMultiplier: 0.85, // Memperlambat wheel agar tidak melompat cepat dan terasa berbobot
+        touchMultiplier: 1.5,
+        infinite: false,
+        prevent: (node) => Boolean(node && node.closest && node.closest("[data-lenis-prevent], .ekosistem-modal, .cf-turnstile"))
+      });
 
-    // Sinkronisasi dua arah dengan GSAP ScrollTrigger
-    if (typeof ScrollTrigger !== "undefined") {
-      lenisInstance.on("scroll", ScrollTrigger.update);
+      window.lenis = lenisInstance;
+
+      // Sinkronisasi dua arah dengan GSAP ScrollTrigger
+      if (typeof ScrollTrigger !== "undefined") {
+        lenisInstance.on("scroll", ScrollTrigger.update);
+      }
+
+      if (typeof gsap !== "undefined") {
+        lenisGsapTick = (time) => {
+          if (lenisInstance) lenisInstance.raf(time * 1000);
+        };
+        gsap.ticker.add(lenisGsapTick);
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = (time) => {
+          if (!lenisInstance) return;
+          lenisInstance.raf(time);
+          lenisRafId = requestAnimationFrame(raf);
+        };
+        lenisRafId = requestAnimationFrame(raf);
+      }
     }
 
-    if (typeof gsap !== "undefined") {
-      gsap.ticker.add((time) => {
-        lenisInstance.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      function raf(time) {
-        lenisInstance.raf(time);
-        requestAnimationFrame(raf);
+    function syncLenisMode() {
+      if (reducedMotionMQ.matches || mobileOrTouchMQ.matches) {
+        destroyLenis();
+      } else {
+        startLenis();
       }
-      requestAnimationFrame(raf);
+    }
+
+    syncLenisMode();
+
+    if (reducedMotionMQ.addEventListener) {
+      reducedMotionMQ.addEventListener("change", syncLenisMode);
+    }
+    if (mobileOrTouchMQ.addEventListener) {
+      mobileOrTouchMQ.addEventListener("change", syncLenisMode);
     }
   }
 
